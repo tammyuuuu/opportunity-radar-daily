@@ -6,10 +6,11 @@ async function cloudSetup(){
  cloudConfig=await(await fetch('./feedback-config.json')).json();
  try{cloudSession=JSON.parse(localStorage.getItem(sessionKey))}catch{cloudSession=null}
  const box=document.querySelector('#cloud-auth');
- box.innerHTML='<details><summary>登录与评价同步</summary><p id="cloud-status" role="status"></p><form id="cloud-login"><p><label>邮箱 <input name="email" type="email" required autocomplete="username"></label></p><p><label>密码 <input name="password" type="password" required autocomplete="current-password"></label></p><button type="submit">登录</button> <button type="button" id="cloud-logout">退出登录</button></form></details>';
+ box.innerHTML='<p id="cloud-status" class="muted" role="status"></p><details><summary>登录与评价同步</summary><form id="cloud-login"><p><label>邮箱 <input name="email" type="email" required autocomplete="username"></label></p><p><label>密码 <input name="password" type="password" required autocomplete="current-password"></label></p><button type="submit">登录</button> <button type="button" id="cloud-logout">退出登录</button></form></details>';
  document.querySelector('#cloud-login').onsubmit=async e=>{
   e.preventDefault();const form=e.target;
   try{
+   if(!cloudConfig.enabled)throw Error('线上反馈尚未配置，暂不能登录或保存');
    const r=await fetch(cloudConfig.url+'/auth/v1/token?grant_type=password',{method:'POST',
     headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},
     body:JSON.stringify({email:form.email.value,password:form.password.value})});
