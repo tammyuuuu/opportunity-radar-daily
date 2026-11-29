@@ -1,0 +1,78 @@
+{
+  "days": [
+    {
+      "day": "2026-11-29",
+      "job": null,
+      "leads": [
+        {
+          "title": "AI Content Creator",
+          "entry_url": "https://www.upwork.com/freelance-jobs/apply/Content-Creator_~022103482299701916762/?utm_source=openai",
+          "fit_reason": "关键条件尚未全部核实，暂不推荐。",
+          "blockers": [
+            "请以原始页面的任务、报酬、资格与有效期为准"
+          ]
+        }
+      ],
+      "media": {
+        "id": "0f347d1478bb430030c8",
+        "title": "E67 聊聊宏观经济：大时代的变化，最终会落进每一个小生活",
+        "url": "https://www.xiaoyuzhoufm.com/episode/6af0270ab4a4e20202f68057?utm_source=openai",
+        "author": "投资ABC",
+        "topics": [
+          "宏观经济",
+          "利率",
+          "美元周期",
+          "美债",
+          "AI与宏观"
+        ],
+        "style": "对话/讲解",
+        "difficulty": "中高",
+        "duration_minutes": 55.0,
+        "published_at": "2026-11-09T00:00:00.000Z",
+        "basis": "节目简介",
+        "reason": "依据节目简介推测：把宏观与日常成本链条讲得很清楚，适合想建立宏观框架的人。"
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "0f347d1478bb430030c8",
+      "title": "E67 聊聊宏观经济：大时代的变化，最终会落进每一个小生活",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6af0270ab4a4e20202f68057?utm_source=openai",
+      "author": "投资ABC",
+      "topics": [
+        "宏观经济",
+        "利率",
+        "美元周期",
+        "美债",
+        "AI与宏观"
+      ],
+      "style": "对话/讲解",
+      "difficulty": "中高",
+      "duration_minutes": 55.0,
+      "published_at": "2026-11-09T00:00:00.000Z",
+      "basis": "节目简介",
+      "reason": "依据节目简介推测：把宏观与日常成本链条讲得很清楚，适合想建立宏观框架的人。"
+    },
+    {
+      "id": "2ffb523a13dab56c4caa",
+      "title": "研究有意思WitTalk Vol.30 中国进入后房地产时代，谁会是下一个经济新引擎？",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6a1cefe4ac7bdb080c33e871",
+      "author": "研究有意思WitTalk",
+      "topics": [
+        "中国经济",
+        "后房地产增长"
+      ],
+      "style": "未知",
+      "difficulty": "未知",
+      "duration_minutes": 65.62,
+      "published_at": "2026-06-01T02:45:42.490Z",
+      "basis": "用户提供的既往推荐",
+      "reason": "历史推荐，避免重复"
+    }
+  ],
+  "runs": [],
+  "config": {
+    "time": "09:00"
+  }
+}

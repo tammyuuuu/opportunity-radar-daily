@@ -1,0 +1,54 @@
+// Authenticated REST calls to the configured Supabase project. No privileged key is used here.
+let cloudConfig, cloudSession;
+const sessionKey='opportunity-radar-session:'+location.pathname;
+async function cloudSetup(){
+ if(cloudConfig)return;
+ cloudConfig=await(await fetch('./feedback-config.json')).json();
+ try{cloudSession=JSON.parse(localStorage.getItem(sessionKey))}catch{cloudSession=null}
+ const box=document.querySelector('#cloud-auth');
+ box.innerHTML='<details><summary>登录与评价同步</summary><p id="cloud-status" role="status"></p><form id="cloud-login"><p><label>邮箱 <input name="email" type="email" required autocomplete="username"></label></p><p><label>密码 <input name="password" type="password" required autocomplete="current-password"></label></p><button type="submit">登录</button> <button type="button" id="cloud-logout">退出登录</button></form></details>';
+ document.querySelector('#cloud-login').onsubmit=async e=>{
+  e.preventDefault();const form=e.target;
+  try{
+   const r=await fetch(cloudConfig.url+'/auth/v1/token?grant_type=password',{method:'POST',
+    headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},
+    body:JSON.stringify({email:form.email.value,password:form.password.value})});
+   form.password.value='';if(!r.ok)throw Error('登录失败，请检查账号或服务配置');
+   cloudSession=await r.json();cloudSession.saved_at=Date.now();localStorage.setItem(sessionKey,JSON.stringify(cloudSession));await load();
+  }catch(err){document.querySelector('#cloud-status').textContent=err.message}
+ };
+ document.querySelector('#cloud-logout').onclick=()=>{
+  localStorage.removeItem(sessionKey);cloudSession=null;load();
+ };
+}
+async function cloudHeaders(){
+ if(!cloudConfig.enabled)throw Error('线上反馈服务尚未配置，评价未保存');
+ if(!cloudSession)throw Error('请先展开“登录与评价同步”登录，评价尚未保存');
+ if(Date.now()>(cloudSession.saved_at||0)+(cloudSession.expires_in-60)*1000){
+  const r=await fetch(cloudConfig.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+   headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloudSession.refresh_token})});
+  if(!r.ok){localStorage.removeItem(sessionKey);cloudSession=null;throw Error('登录已过期，请重新登录')}
+  cloudSession=await r.json();cloudSession.saved_at=Date.now();localStorage.setItem(sessionKey,JSON.stringify(cloudSession));
+ }
+ return {apikey:cloudConfig.key,Authorization:'Bearer '+cloudSession.access_token,'Content-Type':'application/json'};
+}
+async function cloudRead(state){
+ await cloudSetup();
+ for(const item of state.media)item.rating=null;
+ try{
+  const headers=await cloudHeaders();
+  const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?select=media_id,rating',{headers});
+  if(!r.ok)throw Error('评价同步失败，请检查登录权限后重试');
+  for(const row of await r.json()){const m=state.media.find(x=>x.id===row.media_id);if(m)m.rating=row.rating}
+  document.querySelector('#cloud-status').textContent='已登录，评价已从线上存储同步';
+ }catch(error){document.querySelector('#cloud-status').textContent=error.message}
+}
+async function cloudRate(id,rating){
+ await cloudSetup();const headers=await cloudHeaders();
+ const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?on_conflict=user_id,media_id',{method:'POST',
+  headers:{...headers,Prefer:'resolution=merge-duplicates,return=representation'},
+  body:JSON.stringify({user_id:cloudSession.user.id,media_id:id,rating})});
+ if(!r.ok)throw Error('评价同步失败（HTTP '+r.status+'），本次未确认保存，请重试');
+ const rows=await r.json();
+ if(rows.length!==1||rows[0].rating!==rating)throw Error('服务器未确认该评价，请重试');
+}
