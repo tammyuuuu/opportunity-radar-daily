@@ -38,7 +38,10 @@ async function cloudRead(state){
  for(const item of state.media)item.rating=null;
  try{
   const headers=await cloudHeaders();
-  const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?select=media_id,rating',{headers});
+  const membership=await fetch(cloudConfig.url+'/rest/v1/feedback_users?select=user_id',{headers});
+  if(!membership.ok)throw Error('登录权限检查失败，请刷新重试');
+  if(!(await membership.json()).some(x=>x.user_id===cloudSession.user.id))throw Error('账号已登录，但尚未获准使用私有反馈，请完成账号绑定');
+  const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?select=media_id,rating',{headers,cache:'no-store'});
   if(!r.ok)throw Error('评价同步失败，请检查登录权限后重试');
   for(const row of await r.json()){const m=state.media.find(x=>x.id===row.media_id);if(m)m.rating=row.rating}
   document.querySelector('#cloud-status').textContent='已登录，评价已从线上存储同步';
