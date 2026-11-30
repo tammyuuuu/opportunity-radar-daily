@@ -8,36 +8,24 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/radar-icon-v1-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
-:root{font-family:"Source Sans 3","Microsoft YaHei","Segoe UI",sans-serif;color:#294757;background:#F7F4EC;font-size:16px}
-*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #cbd5ce;padding-bottom:16px}
-h1{font-size:28px;line-height:1.25;letter-spacing:-.5px;margin:0}h2{font-size:20px;margin:0 0 14px}h3{font-size:21px;line-height:1.55;margin:10px 0;overflow-wrap:anywhere}
-h1{display:flex;align-items:center;gap:8px;white-space:nowrap}.brand-icon{width:32px;height:32px;border-radius:8px;flex-shrink:0}
-.brand-tagline{color:#526d7c;font-size:14px;line-height:1.6;margin:10px 0 0}
-.label{color:#506b7b;font-size:13px}.muted{color:#526d7c;font-size:14px;line-height:1.75}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:20px;margin:20px 0}
-.card{background:#FFFEFA;border:1px solid #d8e0da;border-radius:14px;padding:24px;min-width:0;height:auto}
-p{line-height:1.8;font-size:16px;margin:12px 0;overflow-wrap:anywhere}
-a{color:#294757;text-underline-offset:4px;overflow-wrap:anywhere}
-.meta{display:flex;gap:4px 12px;flex-wrap:wrap;color:#526d7c;font-size:13px;line-height:1.7;margin:10px 0 16px}
-.open-program{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:10px 20px;border-radius:8px;background:#DCECF7;color:#294757;text-decoration:none;font-weight:600;margin:14px 0 4px}
-button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #598d75;outline-offset:3px}
-.feedback{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:8px;margin-top:20px}
-.feedback button{min-height:48px;min-width:0;border:1px solid #b9cbbf;border-radius:8px;background:#FFFEFA;padding:9px 6px;font-size:15px;white-space:nowrap}
-.feedback button:hover{background:#eaf3f9}.feedback button.active{background:#DCECF7;color:#294757;border:2px solid #7295ad;font-weight:700;box-shadow:0 0 0 2px #DCECF7}
-.rating-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
-.status{font-size:13px;color:#294757;overflow-wrap:anywhere}.clear-rating{border:0;background:none;color:#526d7c;text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:12px 0;min-height:44px;flex-shrink:0}
-details{border-top:1px solid #d2dad3;padding:14px 0}summary{cursor:pointer;color:#294757;line-height:1.7;overflow-wrap:anywhere;min-height:30px}
-.error{color:#a94f3b}select{font:inherit;font-size:14px;max-width:165px;min-width:0;min-height:44px;padding:8px;border:1px solid #c0cec4;border-radius:7px;background:#FFFEFA;color:#294a3b}
-.history{margin-top:8px}.empty-job{margin:12px 0 0;color:#526b60;font-size:15px}
-#cloud-auth{margin-bottom:12px}#cloud-auth details{padding:6px 0;border:0}#cloud-login{max-width:400px}#cloud-login label{display:block;font-size:14px}#cloud-login input{display:block;width:100%;min-height:44px;font:inherit;border:1px solid #b9cbbf;border-radius:7px;padding:8px;background:#FFFEFA;color:#294757}#cloud-login button{min-height:44px;padding:8px 16px;border:1px solid #7295ad;border-radius:7px;background:#DCECF7;color:#294757}#cloud-status{margin:0;font-size:13px}
-@media(max-width:750px){main{padding:18px 16px 28px}header{padding-bottom:14px}h1{font-size:24px}.grid{grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 0}.card{padding:18px}h3{font-size:20px;line-height:1.55}.feedback{gap:6px}.feedback button{font-size:14px}.meta{margin-bottom:12px}select{max-width:145px}.open-program{margin-top:12px}}
+:root{font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#395367;background:#FAF7F3;font-size:16px;--blue:#E2EEF7;--pink:#F5DBE5;--line:#E9E1E4;--muted:#718494}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8FAFC5;outline-offset:3px}
+main{max-width:760px;margin:auto;padding: max(16px,env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))} [hidden]{display:none!important}
+.panel{min-width:0}.page-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 18px}.page-intro h1{font-size:23px;margin:0;letter-spacing:1px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:7px}.day-note{font-size:13px;color:var(--muted)}
+.card{background:#FFFEFB;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0;box-shadow:0 5px 22px #63798709;margin-bottom:16px}.label{display:inline-block;padding:5px 10px;border-radius:8px;background:var(--blue);color:#59788F;font-size:12px;letter-spacing:1px}h2{font-size:19px;margin:0 0 14px}h3{font-size:22px;line-height:1.65;margin:16px 0 12px;overflow-wrap:anywhere;font-weight:600}p{font-size:15px;line-height:1.9;margin:12px 0;overflow-wrap:anywhere}a{color:#52778E;text-underline-offset:4px;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px;line-height:1.8}.meta{display:flex;gap:5px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:18px}.open-program{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:14px;background:var(--blue);color:#466980;text-decoration:none;font-weight:600;margin:22px 0 8px}
+.feedback{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:7px;margin-top:22px}.feedback button{min-width:0;min-height:48px;border:1px solid #E5DDE1;background:#FCF8F6;color:#647886;border-radius:13px;padding:8px 3px;font-size:14px;white-space:nowrap}.feedback button.active{background:var(--pink);border:2px solid #C38FA5;color:#69485A;font-weight:600}.feedback button:disabled{opacity:.55}.rating-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}.status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.clear-rating{min-height:44px;background:none;border:0;font-size:12px;color:#87949F;text-decoration:underline;text-underline-offset:3px;flex-shrink:0;padding:8px 0}
+details{border-top:1px solid var(--line);padding:16px 0 4px}summary{cursor:pointer;line-height:1.8;font-size:14px;min-height:36px;overflow-wrap:anywhere}select{max-width:160px;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FFFEFB;color:#597286;padding:8px;font-size:14px}.empty-job{background:#F7F0DF;padding:16px;border-radius:14px;color:#7D745E}.error{color:#A05C6D}.brand{text-align:center;padding:30px 16px}.brand img{width:76px;height:76px;border-radius:23px;box-shadow:0 6px 20px #7C9AA322}.brand h1{font-size:25px;letter-spacing:4px;margin:14px 0 6px}.brand p{color:var(--muted);font-size:14px;margin:0}
+#cloud-auth details{border:0;padding:8px 0}#cloud-login label{display:block;font-size:13px;color:var(--muted)}#cloud-login input{display:block;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#FFFEFB;color:#395367}#cloud-login button,.sync-button{min-height:44px;padding:10px 18px;border:1px solid #CEDFEA;border-radius:12px;background:var(--blue);color:#466980}#cloud-status{font-size:13px;margin:0;line-height:1.8}.sync-button{margin-top:14px}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:1px solid #EADFE5;border-bottom:0;border-radius:23px 23px 0 0;background:#FFFEFCF5;backdrop-filter:blur(16px);box-shadow:0 -5px 24px #8E9AA008}.bottom-nav button{min-width:0;min-height:59px;border:0;border-radius:16px;background:transparent;color:#9A939B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}.bottom-nav button[aria-current="page"]{background:var(--pink);color:#855F74}.bottom-nav svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:800px){main{padding-top:30px}.card{padding:28px}.bottom-nav{bottom:16px;border-bottom:1px solid #EADFE5;border-radius:23px;padding-bottom:9px}h3{font-size:24px}}
+@media(max-width:375px){main{padding-left:12px;padding-right:12px}.card{padding:18px}.feedback{gap:5px}.feedback button{font-size:13px}h3{font-size:20px}}
 </style></head>
-<main><div id="cloud-auth"></div><header><h1><img class="brand-icon" src="./assets/radar-icon-v1-180.png" width="32" height="32" alt="">循光</h1><select id="date" aria-label="日期与往期记录"></select></header>
-<p class="brand-tagline">循光而行，日有所获。</p>
-<div id="content"><p>正在读取本地记录…</p></div>
-<details class="history"><summary>往期记录与评价</summary><div id="history"></div></details>
-<details><summary>运行记录与调用上限</summary><div id="runs"></div></details></main>
+<main>
+<section class="panel" id="panel-today" aria-label="今日"><div class="page-intro"><div><div class="eyebrow">留一点时间，给新的发现</div><h1>今日精选</h1></div><span class="day-note" id="today-date"></span></div><div id="content"><p class="muted">正在读取精选…</p></div></section>
+<section class="panel" id="panel-opportunities" aria-label="机会" hidden><div class="page-intro"><h1>机会</h1><span class="day-note">小步尝试，认真核验</span></div><div id="opportunities"></div></section>
+<section class="panel" id="panel-history" aria-label="往期" hidden><div class="page-intro"><h1>往期</h1><select id="date" aria-label="筛选推荐日期"></select></div><div id="past-day"></div><article class="card"><h2>推荐与评价记录</h2><div id="history"></div></article></section>
+<section class="panel" id="panel-me" aria-label="我的" hidden><article class="card brand"><img src="./assets/radar-icon-v1-180.png" alt="循光灯塔" width="76" height="76"><h1>循光</h1><p>循光而行，日有所获。</p></article><article class="card"><h2>登录与评价同步</h2><div id="cloud-auth"><p class="muted">本地模式：评价保存在本机。线上登录与同步请使用已发布的网址。</p></div><button type="button" class="sync-button" id="refresh-state">刷新评价</button><p class="muted" id="refresh-status" role="status"></p></article><article class="card"><details><summary>运行记录与调用上限</summary><div id="runs"></div></details></article></section>
+</main><nav class="bottom-nav" aria-label="主导航"><button type="button" data-tab="today" aria-controls="panel-today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg><span>今日</span></button><button type="button" data-tab="opportunities" aria-controls="panel-opportunities"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0M12 12v4"/></svg><span>机会</span></button><button type="button" data-tab="history" aria-controls="panel-history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h2m-8 3h3"/></svg><span>往期</span></button><button type="button" data-tab="me" aria-controls="panel-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span>我的</span></button></nav>
 <script src="./cloud_client.js"></script>
 <script>
 let state;
@@ -59,7 +47,9 @@ if(d?.job){const j=d.job;job+='<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.
 else job+='<p class="empty-job">今日暂无合格兼职。</p>';
 if(d?.job_error)job+='<details><summary>筛选说明</summary><p class="muted">'+esc(d.job_error)+'</p></details>';
 for(const l of d?.leads||[])job+='<details><summary>待核实线索 · '+esc(l.title)+'</summary><p>'+link(l.entry_url,'查看原始来源')+'</p><p>'+esc(l.fit_reason)+'</p><p>'+esc((l.blockers||[]).join('；'))+'</p></details>';
-document.querySelector('#content').innerHTML='<div class="grid"><article class="card media-card">'+media(d?.media)+'</article><article class="card job-card">'+job+'</article></div>';
+document.querySelector('#opportunities').innerHTML='<article class="card">'+job+'</article>';
+document.querySelector('#content').innerHTML='<article class="card">'+media(d?.media)+'</article>';
+document.querySelector('#today-date').textContent=dateText(d?.day||'');
 }
 async function load(){
 const response=await fetch('./data.json');
@@ -67,11 +57,23 @@ if(!response.ok)throw Error('数据接口返回 HTTP '+response.status);
 state=await response.json(); await cloudRead(state);
 const date=document.querySelector('#date'),old=date.value;
 date.innerHTML=state.days.map(x=>'<option value="'+esc(x.day)+'">'+esc(dateText(x.day))+'</option>').join('')||'<option>等待首次更新</option>';
-if(state.days.some(x=>x.day===old))date.value=old;render(date.value);
+if(state.days.some(x=>x.day===old))date.value=old;render(state.days[0]?.day);renderPast();
 document.querySelector('#history').innerHTML=state.media.map(m=>'<details><summary>'+esc(m.title)+'</summary><p>'+link(m.url,'原始链接')+'</p><p class="muted">'+esc(m.duration_minutes??'待核实')+' 分钟 · 原发布日期 '+esc(dateText(m.published_at))+' · 推荐依据 '+esc(m.basis)+'</p>'+rating(m)+'</details>').join('');
 document.querySelector('#runs').innerHTML='<p>每天 '+esc(state.config?.time)+' · 每日最多 '+esc(state.config?.max_requests)+' 次模型请求 / '+esc(state.config?.max_search_calls)+' 次搜索</p>'+state.runs.map(r=>'<p>'+esc(dateText(r.started_at))+' '+esc(String(r.started_at??'').slice(11,16))+' · '+esc(r.status)+' · 本次模型请求 '+esc(r.requests_this_run??r.requests)+' · 搜索 '+esc(r.searches_this_run??r.search_calls)+(r.error?' · '+esc(r.error):'')+'</p>').join('');
 }
-document.querySelector('#date').onchange=e=>render(e.target.value);
+function renderPast(){
+const d=state.days.find(x=>x.day===document.querySelector('#date').value);
+document.querySelector('#past-day').innerHTML='<article class="card">'+media(d?.media)+'</article>';
+}
+document.querySelector('#date').onchange=renderPast;
+function switchTab(key){
+if(!['today','opportunities','history','me'].includes(key))key='today';
+for(const panel of document.querySelectorAll('.panel'))panel.hidden=panel.id!=='panel-'+key;
+for(const button of document.querySelectorAll('[data-tab]')){if(button.dataset.tab===key)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')}
+}
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{location.hash=button.dataset.tab;switchTab(button.dataset.tab);window.scrollTo(0,0)};
+window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));switchTab(location.hash.slice(1));
+document.querySelector('#refresh-state').onclick=async()=>{const status=document.querySelector('#refresh-status');try{await load();status.textContent='已刷新，请查看同步状态。'}catch(error){status.textContent='刷新失败：'+error.message}};
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-value]');if(!b)return;const wrap=b.closest('[data-id]');
 b.disabled=true;try{await cloudRate(wrap.dataset.id,b.dataset.value||null);await load()}catch(err){wrap.querySelector('.status').textContent=err.message}finally{b.disabled=false}});
 load().catch(e=>document.querySelector('#content').textContent='读取失败：'+e.message);

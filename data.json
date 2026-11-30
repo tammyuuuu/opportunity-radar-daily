@@ -71,8 +71,59 @@
       "reason": "历史推荐，避免重复"
     }
   ],
-  "runs": [],
+  "runs": [
+    {
+      "status": "failed",
+      "started_at": "2026-11-30T11:14:32.081460",
+      "requests_this_run": 1,
+      "searches_this_run": 0
+    },
+    {
+      "status": "failed",
+      "started_at": "2026-11-30T11:08:55.172087",
+      "requests_this_run": 1,
+      "searches_this_run": 0
+    },
+    {
+      "status": "skipped",
+      "started_at": "2026-11-29T19:28:14.541554",
+      "requests_this_run": 0,
+      "searches_this_run": 0
+    },
+    {
+      "status": "completed",
+      "started_at": "2026-11-29T19:20:09.711071",
+      "requests_this_run": 3,
+      "searches_this_run": 0
+    },
+    {
+      "status": "partial",
+      "started_at": "2026-11-29T19:17:55.964788",
+      "requests_this_run": 5,
+      "searches_this_run": 2
+    },
+    {
+      "status": "partial",
+      "started_at": "2026-11-29T19:15:14.516059",
+      "requests_this_run": 5,
+      "searches_this_run": 2
+    },
+    {
+      "status": "failed",
+      "started_at": "2026-11-29T19:12:21.470632",
+      "requests_this_run": 2,
+      "searches_this_run": 2
+    },
+    {
+      "status": "failed",
+      "started_at": "2026-11-29T19:10:18.078138",
+      "requests_this_run": null,
+      "searches_this_run": null
+    }
+  ],
   "config": {
-    "time": "09:00"
+    "time": "09:00",
+    "max_requests": 20,
+    "max_search_calls": 6
   }
 }
