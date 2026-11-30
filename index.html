@@ -56,7 +56,7 @@ document.querySelector('#content').innerHTML='<article class="card">'+media(d?.m
 document.querySelector('#today-date').textContent=dateText(day);
 }
 async function load(){
-const response=await fetch('./data.json');
+const response=await fetch('./data.json',{cache:'no-store'});
 if(!response.ok)throw Error('数据接口返回 HTTP '+response.status);
 state=await response.json(); await cloudRead(state);
 render(todayKey());renderHistory();
@@ -78,6 +78,8 @@ for(const panel of document.querySelectorAll('.panel'))panel.hidden=panel.id!=='
 for(const button of document.querySelectorAll('[data-tab]')){if(button.dataset.tab===key)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')}
 }
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{location.hash=button.dataset.tab;switchTab(button.dataset.tab);window.scrollTo(0,0)};
+let displayedDay=todayKey();
+setInterval(()=>{if(todayKey()!==displayedDay){displayedDay=todayKey();load().catch(()=>{render(todayKey());renderHistory()})}},60000);
 window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));switchTab(location.hash.slice(1));
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-value]');if(!b)return;const wrap=b.closest('[data-id]');
 b.disabled=true;try{await cloudRate(wrap.dataset.id,b.dataset.value||null);await load()}catch(err){wrap.querySelector('.status').textContent=err.message}finally{b.disabled=false}});
