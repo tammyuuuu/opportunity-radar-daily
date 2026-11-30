@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "机会雷达 · 每日精选",
+  "short_name": "机会雷达",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#F7F4EC",
+  "icons": [
+    {"src": "./assets/radar-icon-v1-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/radar-icon-v1-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
