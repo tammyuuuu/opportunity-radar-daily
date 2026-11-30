@@ -1,7 +1,8 @@
 {
   "id": "./",
-  "name": "机会雷达 · 每日精选",
-  "short_name": "机会雷达",
+  "name": "循光 · 每日精选",
+  "short_name": "循光",
+  "description": "循光而行，日有所获。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
