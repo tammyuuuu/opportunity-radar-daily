@@ -20,12 +20,12 @@ details{border-top:1px solid var(--line);padding:16px 0 4px}summary{cursor:point
 .bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:1px solid #EADFE5;border-bottom:0;border-radius:23px 23px 0 0;background:#FFFEFCF5;backdrop-filter:blur(16px);box-shadow:0 -5px 24px #8E9AA008}.bottom-nav button{min-width:0;min-height:59px;border:0;border-radius:16px;background:transparent;color:#9A939B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}.bottom-nav button[aria-current="page"]{background:var(--pink);color:#855F74}.bottom-nav svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:800px){main{padding-top:30px}.card{padding:28px}.bottom-nav{bottom:16px;border-bottom:1px solid #EADFE5;border-radius:23px;padding-bottom:9px}h3{font-size:24px}}
 @media(max-width:375px){main{padding-left:12px;padding-right:12px}.card{padding:18px}.feedback{gap:5px}.feedback button{font-size:13px}h3{font-size:20px}}
-</style></head>
+.history-row{background:#FFFEFB;border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 15px #63798706}.history-row summary{list-style:none;padding-right:18px;position:relative}.history-row summary::-webkit-details-marker{display:none}.history-row summary:after{content:"＋";position:absolute;right:0;top:0;color:#9BA7B1}.history-row[open] summary:after{content:"−"}.history-title{display:block;font-size:15px;font-weight:600;line-height:1.65}.history-meta{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}.rating-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;background:#F7EFE2;color:#867A65}.history-detail{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}#cloud-account{font-size:14px;overflow-wrap:anywhere}#cloud-logout{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FCF5F7;color:#855F74;padding:10px 18px;margin-top:14px}</style></head>
 <main>
 <section class="panel" id="panel-today" aria-label="今日"><div class="page-intro"><div><div class="eyebrow">留一点时间，给新的发现</div><h1>今日精选</h1></div><span class="day-note" id="today-date"></span></div><div id="content"><p class="muted">正在读取精选…</p></div></section>
 <section class="panel" id="panel-opportunities" aria-label="机会" hidden><div class="page-intro"><h1>机会</h1><span class="day-note">小步尝试，认真核验</span></div><div id="opportunities"></div></section>
-<section class="panel" id="panel-history" aria-label="往期" hidden><div class="page-intro"><h1>往期</h1><select id="date" aria-label="筛选推荐日期"></select></div><div id="past-day"></div><article class="card"><h2>推荐与评价记录</h2><div id="history"></div></article></section>
-<section class="panel" id="panel-me" aria-label="我的" hidden><article class="card brand"><img src="./assets/radar-icon-v1-180.png" alt="循光灯塔" width="76" height="76"><h1>循光</h1><p>循光而行，日有所获。</p></article><article class="card"><h2>登录与评价同步</h2><div id="cloud-auth"><p class="muted">本地模式：评价保存在本机。线上登录与同步请使用已发布的网址。</p></div><button type="button" class="sync-button" id="refresh-state">刷新评价</button><p class="muted" id="refresh-status" role="status"></p></article><article class="card"><details><summary>运行记录与调用上限</summary><div id="runs"></div></details></article></section>
+<section class="panel" id="panel-history" aria-label="往期" hidden><div class="page-intro"><h1>往期</h1><span class="day-note">每一次发现，都有迹可循</span></div><div id="history"></div></section>
+<section class="panel" id="panel-me" aria-label="我的" hidden><article class="card brand"><img src="./assets/radar-icon-v1-180.png" alt="循光灯塔" width="76" height="76"><h1>循光</h1><p>循光而行，日有所获。</p></article><article class="card"><h2>登录与评价同步</h2><div id="cloud-auth"><p class="muted">本地模式：评价保存在本机。线上登录与同步请使用已发布的网址。</p></div></article></section>
 </main><nav class="bottom-nav" aria-label="主导航"><button type="button" data-tab="today" aria-controls="panel-today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg><span>今日</span></button><button type="button" data-tab="opportunities" aria-controls="panel-opportunities"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0M12 12v4"/></svg><span>机会</span></button><button type="button" data-tab="history" aria-controls="panel-history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h2m-8 3h3"/></svg><span>往期</span></button><button type="button" data-tab="me" aria-controls="panel-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span>我的</span></button></nav>
 <script src="./cloud_client.js"></script>
 <script>
@@ -41,35 +41,37 @@ return match?match[1]+'.'+match[2]+'.'+match[3]:(value||'待核实');
 }
 function rating(m){
 const actual=state.media.find(x=>x.id===m.id)||m;
-return '<div class="rating" data-id="'+esc(m.id)+'"><div class="feedback">'+['喜欢','不喜欢但有用','无用'].map(v=>'<button class="'+(actual.rating===v?'active':'')+'" aria-pressed="'+(actual.rating===v)+'" data-value="'+v+'">'+v+'</button>').join('')+'</div><div class="rating-footer"><span class="status" role="status">'+esc(actual.rating||'待评价')+(actual.original_feedback?' · 原反馈“'+esc(actual.original_feedback)+'”':'')+'</span><button class="clear-rating" data-value="">清除评价</button></div></div>';
+return '<div class="rating" data-id="'+esc(m.id)+'"><div class="feedback">'+['喜欢','不喜欢但有用','无用'].map(v=>'<button class="'+(actual.rating===v?'active':'')+'" aria-pressed="'+(actual.rating===v)+'" data-value="'+v+'">'+v+'</button>').join('')+'</div><div class="rating-footer"><span class="status" role="status">'+esc(state.feedbackUnavailable?'评价未同步':actual.rating||'待评价')+(actual.original_feedback?' · 原反馈“'+esc(actual.original_feedback)+'”':'')+'</span><button class="clear-rating" data-value="">清除评价</button></div></div>';
 }
 function openProgram(m){return link(m.url,'打开节目').replace('<a ','<a class="open-program" ')}
-function media(m){return m?'<div class="label">今日播客 / 视频</div><h3>'+esc(m.title)+'</h3><div class="meta"><span>'+esc(m.author)+'</span><span>'+esc(m.duration_minutes??'待核实')+' 分钟</span><span>发布于 '+esc(dateText(m.published_at))+'</span></div><p>'+esc(m.reason)+'</p><div class="muted">推荐依据 · '+esc(m.basis)+'</div>'+openProgram(m)+rating(m):'<div class="label">今日播客 / 视频</div><p class="muted">本次暂无通过核验的新内容。</p>'}
+function media(m,label='播客 / 视频'){return m?'<div class="label">'+esc(label)+'</div><h3>'+esc(m.title)+'</h3><div class="meta"><span>'+esc(m.author)+'</span><span>'+esc(m.duration_minutes??'待核实')+' 分钟</span><span>发布于 '+esc(dateText(m.published_at))+'</span></div><p>'+esc(m.reason)+'</p><div class="muted">推荐依据 · '+esc(m.basis)+'</div>'+openProgram(m)+rating(m):'<p class="muted">今日尚无新推荐，请稍后查看。往期内容仍可在“往期”阅读。</p>'}
 function render(day){
 const d=state.days.find(x=>x.day===day);let job='<div class="label">兼职机会</div>';
 if(d?.job){const j=d.job;job+='<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.fit_reason)+'</p><p>'+esc(j.next_action)+'</p>'}
-else job+='<p class="empty-job">今日暂无合格兼职。</p>';
+else job+='<p class="empty-job">'+(d?'今日暂无合格兼职。':'今日尚未更新兼职推荐。')+'</p>';
 if(d?.job_error)job+='<details><summary>筛选说明</summary><p class="muted">'+esc(d.job_error)+'</p></details>';
 for(const l of d?.leads||[])job+='<details><summary>待核实线索 · '+esc(l.title)+'</summary><p>'+link(l.entry_url,'查看原始来源')+'</p><p>'+esc(l.fit_reason)+'</p><p>'+esc((l.blockers||[]).join('；'))+'</p></details>';
 document.querySelector('#opportunities').innerHTML='<article class="card">'+job+'</article>';
-document.querySelector('#content').innerHTML='<article class="card">'+media(d?.media)+'</article>';
-document.querySelector('#today-date').textContent=dateText(d?.day||'');
+document.querySelector('#content').innerHTML='<article class="card">'+media(d?.media,'今日播客 / 视频')+'</article>';
+document.querySelector('#today-date').textContent=dateText(day);
 }
 async function load(){
 const response=await fetch('./data.json');
 if(!response.ok)throw Error('数据接口返回 HTTP '+response.status);
 state=await response.json(); await cloudRead(state);
-const date=document.querySelector('#date'),old=date.value;
-date.innerHTML=state.days.map(x=>'<option value="'+esc(x.day)+'">'+esc(dateText(x.day))+'</option>').join('')||'<option>等待首次更新</option>';
-if(state.days.some(x=>x.day===old))date.value=old;render(state.days[0]?.day);renderPast();
-document.querySelector('#history').innerHTML=state.media.map(m=>'<details><summary>'+esc(m.title)+'</summary><p>'+link(m.url,'原始链接')+'</p><p class="muted">'+esc(m.duration_minutes??'待核实')+' 分钟 · 原发布日期 '+esc(dateText(m.published_at))+' · 推荐依据 '+esc(m.basis)+'</p>'+rating(m)+'</details>').join('');
-document.querySelector('#runs').innerHTML='<p>每天 '+esc(state.config?.time)+' · 每日最多 '+esc(state.config?.max_requests)+' 次模型请求 / '+esc(state.config?.max_search_calls)+' 次搜索</p>'+state.runs.map(r=>'<p>'+esc(dateText(r.started_at))+' '+esc(String(r.started_at??'').slice(11,16))+' · '+esc(r.status)+' · 本次模型请求 '+esc(r.requests_this_run??r.requests)+' · 搜索 '+esc(r.searches_this_run??r.search_calls)+(r.error?' · '+esc(r.error):'')+'</p>').join('');
+render(todayKey());renderHistory();
 }
-function renderPast(){
-const d=state.days.find(x=>x.day===document.querySelector('#date').value);
-document.querySelector('#past-day').innerHTML='<article class="card">'+media(d?.media)+'</article>';
+function todayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function historyItems(){
+const dates=new Map();
+for(const day of state.days){if(day.media?.id){const old=dates.get(day.media.id);if(!old||day.day>old)dates.set(day.media.id,day.day)}}
+const current=state.days.find(d=>d.day===todayKey())?.media?.id;
+return state.media.map(m=>({...m,recommended_at:dates.get(m.id)||m.recommended_at||null})).filter(m=>m.id!==current&&(!m.recommended_at||m.recommended_at<todayKey())).sort((a,b)=>(b.recommended_at||'').localeCompare(a.recommended_at||''));
 }
-document.querySelector('#date').onchange=renderPast;
+function renderHistory(){
+const open=new Set([...document.querySelectorAll('#history details[open]')].map(x=>x.dataset.historyId));
+document.querySelector('#history').innerHTML=historyItems().map(m=>'<details class="history-row" data-history-id="'+esc(m.id)+'"'+(open.has(m.id)?' open':'')+'><summary><span class="history-title">'+esc(m.title)+'</span><span class="history-meta">'+esc(m.author||'作者待核实')+' · '+esc(m.recommended_at?dateText(m.recommended_at):'推荐日期待核实')+'<span class="rating-badge">'+esc(state.feedbackUnavailable?'评价未同步':m.rating||'待评价')+'</span></span></summary><div class="history-detail">'+media(m,'往期内容')+'</div></details>').join('')||'<article class="card"><p class="muted">暂无往期推荐。</p></article>';
+}
 function switchTab(key){
 if(!['today','opportunities','history','me'].includes(key))key='today';
 for(const panel of document.querySelectorAll('.panel'))panel.hidden=panel.id!=='panel-'+key;
@@ -77,7 +79,6 @@ for(const button of document.querySelectorAll('[data-tab]')){if(button.dataset.t
 }
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{location.hash=button.dataset.tab;switchTab(button.dataset.tab);window.scrollTo(0,0)};
 window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));switchTab(location.hash.slice(1));
-document.querySelector('#refresh-state').onclick=async()=>{const status=document.querySelector('#refresh-status');try{await load();status.textContent='已刷新，请查看同步状态。'}catch(error){status.textContent='刷新失败：'+error.message}};
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-value]');if(!b)return;const wrap=b.closest('[data-id]');
 b.disabled=true;try{await cloudRate(wrap.dataset.id,b.dataset.value||null);await load()}catch(err){wrap.querySelector('.status').textContent=err.message}finally{b.disabled=false}});
 load().catch(e=>document.querySelector('#content').textContent='读取失败：'+e.message);

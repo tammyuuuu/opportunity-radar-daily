@@ -6,7 +6,8 @@ async function cloudSetup(){
  cloudConfig=await(await fetch('./feedback-config.json')).json();
  try{cloudSession=JSON.parse(localStorage.getItem(sessionKey))}catch{cloudSession=null}
  const box=document.querySelector('#cloud-auth');
- box.innerHTML='<p id="cloud-status" class="muted" role="status"></p><details><summary>登录与评价同步</summary><form id="cloud-login"><p><label>邮箱 <input name="email" type="email" required autocomplete="username"></label></p><p><label>密码 <input name="password" type="password" required autocomplete="current-password"></label></p><button type="submit">登录</button> <button type="button" id="cloud-logout">退出登录</button></form></details>';
+ box.innerHTML='<p id="cloud-account" hidden></p><p id="cloud-status" class="muted" role="status"></p><form id="cloud-login"><p><label>邮箱 <input name="email" type="email" required autocomplete="username"></label></p><p><label>密码 <input name="password" type="password" required autocomplete="current-password"></label></p><button type="submit">登录</button></form><button type="button" id="cloud-logout" hidden>退出登录</button>';
+ cloudIdentity();
  document.querySelector('#cloud-login').onsubmit=async e=>{
   e.preventDefault();const form=e.target;
   try{
@@ -18,13 +19,19 @@ async function cloudSetup(){
    cloudSession=await r.json();cloudSession.saved_at=Date.now();localStorage.setItem(sessionKey,JSON.stringify(cloudSession));await load();
   }catch(err){document.querySelector('#cloud-status').textContent=err.message}
  };
- document.querySelector('#cloud-logout').onclick=()=>{
-  localStorage.removeItem(sessionKey);cloudSession=null;load();
+ document.querySelector('#cloud-logout').onclick=async()=>{
+  try{const headers=await cloudHeaders();const r=await fetch(cloudConfig.url+'/auth/v1/logout?scope=local',{method:'POST',headers});if(!r.ok)throw Error('退出失败，请重试');localStorage.removeItem(sessionKey);cloudSession=null;await load()}catch(error){document.querySelector('#cloud-status').textContent=error.message}
  };
+
+}
+function cloudIdentity(){
+ document.querySelector('#cloud-login').hidden=!!cloudSession;
+ document.querySelector('#cloud-logout').hidden=!cloudSession;
+ const account=document.querySelector('#cloud-account');account.hidden=!cloudSession;account.textContent=cloudSession?.user?.email||'已登录账号';
 }
 async function cloudHeaders(){
  if(!cloudConfig.enabled)throw Error('线上反馈服务尚未配置，评价未保存');
- if(!cloudSession)throw Error('请先展开“登录与评价同步”登录，评价尚未保存');
+ if(!cloudSession)throw Error('请登录后评价，当前尚未同步');
  if(Date.now()>(cloudSession.saved_at||0)+(cloudSession.expires_in-60)*1000){
   const r=await fetch(cloudConfig.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
    headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloudSession.refresh_token})});
@@ -35,6 +42,7 @@ async function cloudHeaders(){
 }
 async function cloudRead(state){
  await cloudSetup();
+ state.feedbackUnavailable=true;
  for(const item of state.media)item.rating=null;
  try{
   const headers=await cloudHeaders();
@@ -44,8 +52,9 @@ async function cloudRead(state){
   const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?select=media_id,rating',{headers,cache:'no-store'});
   if(!r.ok)throw Error('评价同步失败，请检查登录权限后重试');
   for(const row of await r.json()){const m=state.media.find(x=>x.id===row.media_id);if(m)m.rating=row.rating}
-  document.querySelector('#cloud-status').textContent='已登录，评价已从线上存储同步';
- }catch(error){document.querySelector('#cloud-status').textContent=error.message}
+  state.feedbackUnavailable=false;
+  document.querySelector('#cloud-status').textContent='评价已自动同步';
+ }catch(error){document.querySelector('#cloud-status').textContent=error.message}finally{cloudIdentity()}
 }
 async function cloudRate(id,rating){
  await cloudSetup();const headers=await cloudHeaders();
@@ -56,3 +65,7 @@ async function cloudRate(id,rating){
  const rows=await r.json();
  if(rows.length!==1||rows[0].rating!==rating)throw Error('服务器未确认该评价，请重试');
 }
+
+let lastAutoSync=0;
+async function cloudAutoSync(){if(typeof state!=='undefined'&&state&&document.visibilityState!=='hidden'&&Date.now()-lastAutoSync>15000){lastAutoSync=Date.now();try{await load()}catch(error){document.querySelector('#cloud-status').textContent='自动同步失败，请检查网络'}}}
+window.addEventListener('focus',cloudAutoSync);document.addEventListener('visibilitychange',cloudAutoSync);
