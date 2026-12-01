@@ -40,10 +40,13 @@ async function cloudHeaders(){
  }
  return {apikey:cloudConfig.key,Authorization:'Bearer '+cloudSession.access_token,'Content-Type':'application/json'};
 }
-async function cloudRead(state){
+const incomeWire={'待尝试':null,'已尝试':'喜欢','不感兴趣':'不喜欢但有用','已失效':'无用'};
+function incomeValue(rating){return Object.keys(incomeWire).find(key=>incomeWire[key]===rating)}
+async function cloudRead(state,localMedia=false){
  await cloudSetup();
- state.feedbackUnavailable=true;
- for(const item of state.media)item.rating=null;
+ state.incomeUnavailable=true;
+ state.income_states={};
+ if(!localMedia){state.feedbackUnavailable=true;for(const item of state.media)item.rating=null;}
  try{
   const headers=await cloudHeaders();
   const membership=await fetch(cloudConfig.url+'/rest/v1/feedback_users?select=user_id',{headers});
@@ -51,12 +54,20 @@ async function cloudRead(state){
   if(!(await membership.json()).some(x=>x.user_id===cloudSession.user.id))throw Error('账号已登录，但尚未获准使用私有反馈，请完成账号绑定');
   const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?select=media_id,rating',{headers,cache:'no-store'});
   if(!r.ok)throw Error('评价同步失败，请检查登录权限后重试');
-  for(const row of await r.json()){const m=state.media.find(x=>x.id===row.media_id);if(m)m.rating=row.rating}
-  state.feedbackUnavailable=false;
+  for(const row of await r.json()){
+   if(row.media_id.startsWith('income:')){const value=incomeValue(row.rating);if(value)state.income_states[row.media_id]=value}
+   else if(!localMedia){const m=state.media.find(x=>x.id===row.media_id);if(m)m.rating=row.rating}
+  }
+  state.incomeUnavailable=false;
+  if(!localMedia)state.feedbackUnavailable=false;
   document.querySelector('#cloud-status').textContent='评价已自动同步';
  }catch(error){document.querySelector('#cloud-status').textContent=error.message}finally{cloudIdentity()}
 }
 async function cloudRate(id,rating){
+ if(id.startsWith('income:')){
+  if(!Object.hasOwn(incomeWire,rating))throw Error('未知机会状态');
+  rating=incomeWire[rating];
+ }
  await cloudSetup();const headers=await cloudHeaders();
  const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?on_conflict=user_id,media_id',{method:'POST',
   headers:{...headers,Prefer:'resolution=merge-duplicates,return=representation'},

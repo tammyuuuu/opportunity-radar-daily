@@ -20,11 +20,11 @@ details{border-top:1px solid var(--line);padding:16px 0 4px}summary{cursor:point
 .bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:1px solid #EADFE5;border-bottom:0;border-radius:23px 23px 0 0;background:#FFFEFCF5;backdrop-filter:blur(16px);box-shadow:0 -5px 24px #8E9AA008}.bottom-nav button{min-width:0;min-height:59px;border:0;border-radius:16px;background:transparent;color:#9A939B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}.bottom-nav button[aria-current="page"]{background:var(--pink);color:#855F74}.bottom-nav svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:800px){main{padding-top:30px}.card{padding:28px}.bottom-nav{bottom:16px;border-bottom:1px solid #EADFE5;border-radius:23px;padding-bottom:9px}h3{font-size:24px}}
 @media(max-width:375px){main{padding-left:12px;padding-right:12px}.card{padding:18px}.feedback{gap:5px}.feedback button{font-size:13px}h3{font-size:20px}}
-.history-row{background:#FFFEFB;border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 15px #63798706}.history-row summary{list-style:none;padding-right:18px;position:relative}.history-row summary::-webkit-details-marker{display:none}.history-row summary:after{content:"＋";position:absolute;right:0;top:0;color:#9BA7B1}.history-row[open] summary:after{content:"−"}.history-title{display:block;font-size:15px;font-weight:600;line-height:1.65}.history-meta{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}.rating-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;background:#F7EFE2;color:#867A65}.history-detail{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}#cloud-account{font-size:14px;overflow-wrap:anywhere}#cloud-logout{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FCF5F7;color:#855F74;padding:10px 18px;margin-top:14px}</style></head>
+.history-row{background:#FFFEFB;border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 15px #63798706}.history-row summary{list-style:none;padding-right:18px;position:relative}.history-row summary::-webkit-details-marker{display:none}.history-row summary:after{content:"＋";position:absolute;right:0;top:0;color:#9BA7B1}.history-row[open] summary:after{content:"−"}.history-title{display:block;font-size:15px;font-weight:600;line-height:1.65}.history-meta{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}.rating-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;background:#F7EFE2;color:#867A65}.history-detail{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}#cloud-account{font-size:14px;overflow-wrap:anywhere}#cloud-logout{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FCF5F7;color:#855F74;padding:10px 18px;margin-top:14px}.archive-tabs{display:flex;gap:5px;padding:4px;background:#eeeae2;border-radius:14px;margin-bottom:16px}.archive-tabs button{flex:1;min-height:42px;border:0;background:transparent;border-radius:11px;color:var(--muted)}.archive-tabs button[aria-pressed=true]{background:#fff;color:#495f71;font-weight:600}.income-state .feedback{flex-wrap:wrap}.income-state .feedback button{min-height:36px}</style></head>
 <main>
 <section class="panel" id="panel-today" aria-label="精选"><div class="page-intro"><div><div class="eyebrow">留一点时间，给新的发现</div><h1>本期精选</h1></div><span class="day-note" id="today-date"></span></div><div id="content"><p class="muted">正在读取精选…</p></div></section>
 <section class="panel" id="panel-opportunities" aria-label="机会" hidden><div class="page-intro"><h1>机会</h1><span class="day-note">小步尝试，认真核验</span></div><div id="opportunities"></div></section>
-<section class="panel" id="panel-history" aria-label="往期" hidden><div class="page-intro"><h1>往期</h1><span class="day-note">每一次发现，都有迹可循</span></div><div id="history"></div></section>
+<section class="panel" id="panel-history" aria-label="往期" hidden><div class="page-intro"><h1>往期</h1><span class="day-note">每一次发现，都有迹可循</span></div><div class="archive-tabs" role="group" aria-label="往期类型"><button type="button" data-history="media" aria-pressed="true">播客／视频</button><button type="button" data-history="income" aria-pressed="false">收入机会</button></div><div id="history"></div></section>
 <section class="panel" id="panel-me" aria-label="我的" hidden><article class="card brand"><img src="./assets/radar-icon-v1-180.png" alt="循光灯塔" width="76" height="76"><h1>循光</h1><p>循光而行，日有所获。</p></article><article class="card"><h2>登录与评价同步</h2><div id="cloud-auth"><p class="muted">本地模式：评价保存在本机。线上登录与同步请使用已发布的网址。</p></div></article></section>
 </main><nav class="bottom-nav" aria-label="主导航"><button type="button" data-tab="today" aria-controls="panel-today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg><span>精选</span></button><button type="button" data-tab="opportunities" aria-controls="panel-opportunities"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0M12 12v4"/></svg><span>机会</span></button><button type="button" data-tab="history" aria-controls="panel-history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h2m-8 3h3"/></svg><span>往期</span></button><button type="button" data-tab="me" aria-controls="panel-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span>我的</span></button></nav>
 <script src="./cloud_client.js"></script>
@@ -52,26 +52,36 @@ while(local.getUTCDay()!==1)local.setUTCDate(local.getUTCDate()-1);
 return local.toISOString().slice(0,10);
 }
 function currentMedia(){return state.days.find(d=>d.media)}
+function currentIncome(){return state.days.find(row=>['found','empty'].includes(row.job_status)||row.job)}
+function incomeControls(j){
+ if(!j.id)return '';
+ const value=state.incomeUnavailable?null:(state.income_states?.[j.id]||'待尝试');
+ return '<div class="rating income-state" data-id="'+esc(j.id)+'"><div class="feedback">'+
+ ['待尝试','已尝试','不感兴趣','已失效'].map(v=>'<button type="button" data-value="'+v+'" class="'+(value===v?'active':'')+'" aria-pressed="'+(value===v)+'">'+v+'</button>').join('')+
+ '</div><span class="status" role="status">'+esc(value||'登录后同步机会状态')+'</span></div>';
+}
+function incomeCard(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.public_summary||j.fit_reason)+'</p><p>'+esc(j.public_action||j.next_action)+'</p>'+
+ ((j.public_conditions||j.condition_note)?'<p><strong>待确认</strong> · '+esc(j.public_conditions||j.condition_note)+'</p>':'')+
+ (j.source_urls||[]).map((u,i)=>link(u,'核验来源 '+(i+1))).join(' · ')+
+ (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')+incomeControls(j)}
 function render(day){
 const issue=issueKey(),edition=currentMedia();
 const d=state.days.find(x=>x.day===issue);
 const status=d?.job_status||(d?.job_error?'failed':d?.job?'found':'pending');
 const labels={pending:'本期尚未搜索收入机会。',failed:'本期收入机会搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成收入机会搜索。'};
 let job='<div class="label">每周一 09:00 · 北京时间</div><p class="empty-job">'+esc(labels[status])+'</p>';
-const published=state.days.find(row=>['found','empty'].includes(row.job_status)||row.job);
+const published=currentIncome();
 const seen=new Set(),older=[];
-function card(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.public_summary||j.fit_reason)+'</p><p>'+esc(j.public_action||j.next_action)+'</p>'+
- ((j.public_conditions||j.condition_note)?'<p><strong>待确认</strong> · '+esc(j.public_conditions||j.condition_note)+'</p>':'')+
- (j.source_urls||[]).map((u,i)=>link(u,'核验来源 '+(i+1))).join(' · ')+
- (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
 for(const row of state.days){
  const current=row===published;
  for(const [tier,items] of [['可直接尝试',row.jobs||(row.job?[row.job]:[])],['值得进一步核实',row.review_jobs||[]]]){
   for(const j of items){
-   if(seen.has(j.entry_url))continue;
-   seen.add(j.entry_url);
-   if(j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:!current&&j.last_verified_slot!==published?.day)continue;
-   const html='<p class="label">'+tier+' · '+esc(dateText(row.day))+'</p>'+card(j);
+   const key=j.id||j.entry_url;
+   if(seen.has(key))continue;
+   seen.add(key);
+   if(!current && state.income_states?.[j.id]==='已失效')continue;
+   if(!current && (j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:!current&&j.last_verified_slot!==published?.day))continue;
+   const html='<p class="label">'+tier+' · '+esc(dateText(row.day))+'</p>'+incomeCard(j);
    if(current)job+=html;else older.push(html);
   }
  }
@@ -81,10 +91,17 @@ document.querySelector('#opportunities').innerHTML='<article class="card">'+job+
 document.querySelector('#content').innerHTML='<article class="card">'+media(edition?.media,'本期播客 / 视频')+'</article>';
 document.querySelector('#today-date').textContent=edition?dateText(edition.day):'';
 }
+let loadSequence=0;
 async function load(){
+const sequence=++loadSequence;
 const response=await fetch('./data.json',{cache:'no-store'});
 if(!response.ok)throw Error('数据接口返回 HTTP '+response.status);
-state=await response.json(); await cloudRead(state);
+const next=await response.json();
+if(!next.local_mode||next.cloud_income){
+ try{await cloudRead(next,!!next.local_mode)}
+ catch(error){next.incomeUnavailable=true;if(!next.local_mode)next.feedbackUnavailable=true;document.querySelector('#cloud-auth').textContent='反馈同步暂不可用，请稍后刷新。'}
+}
+if(sequence!==loadSequence)return;state=next;
 render(todayKey());renderHistory();
 }
 function todayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -94,7 +111,29 @@ for(const day of state.days){if(day.media?.id){const old=dates.get(day.media.id)
 const current=currentMedia()?.media?.id;
 return state.media.map(m=>({...m,recommended_at:dates.get(m.id)||m.recommended_at||null})).filter(m=>m.id!==current).sort((a,b)=>(b.recommended_at||'').localeCompare(a.recommended_at||''));
 }
+let archiveType='media';
+function archivedIncome(){
+ const current=currentIncome();
+ const key=j=>j.id||j.entry_url;
+ const visible=new Set([...(current?.jobs||(current?.job?[current.job]:[])),...(current?.review_jobs||[])].map(key));
+ const past=new Map();
+ function add(day,j){
+  const id=key(j),old=past.get(id);
+  if(!visible.has(id)&&(!old||day<old.day))past.set(id,{day,j});
+ }
+ for(const row of state.days){
+  for(const j of row.jobs||(row.job?[row.job]:[]))add(row.day,{...j,verification:'可直接尝试'});
+  for(const j of row.review_jobs||[])add(row.day,{...j,verification:'值得进一步核实'});
+ }
+ for(const {day,j} of state.income_archive||[])add(day,j);
+ return [...past.values()].sort((a,b)=>b.day.localeCompare(a.day)||a.j.title.localeCompare(b.j.title));
+}
 function renderHistory(){
+ for(const b of document.querySelectorAll('[data-history]'))b.setAttribute('aria-pressed',String(b.dataset.history===archiveType));
+ if(archiveType==='income'){
+  document.querySelector('#history').innerHTML=archivedIncome().map(({j,day})=>'<article class="card"><div class="label">'+esc(dateText(day))+' · '+esc(j.verification)+'</div>'+incomeCard(j)+'</article>').join('')||'<article class="card"><p class="muted">暂无往期收入机会。</p></article>';
+  return
+ }
 const open=new Set([...document.querySelectorAll('#history details[open]')].map(x=>x.dataset.historyId));
 document.querySelector('#history').innerHTML=historyItems().map(m=>'<details class="history-row" data-history-id="'+esc(m.id)+'"'+(open.has(m.id)?' open':'')+'><summary><span class="history-title">'+esc(m.title)+'</span><span class="history-meta">'+esc(m.author||'作者待核实')+' · '+esc(m.recommended_at?dateText(m.recommended_at):'推荐日期待核实')+'<span class="rating-badge">'+esc(state.feedbackUnavailable?'评价未同步':m.rating||'待评价')+'</span></span></summary><div class="history-detail">'+media(m,'往期内容')+'</div></details>').join('')||'<article class="card"><p class="muted">暂无往期推荐。</p></article>';
 }
@@ -106,7 +145,7 @@ for(const button of document.querySelectorAll('[data-tab]')){if(button.dataset.t
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{location.hash=button.dataset.tab;switchTab(button.dataset.tab);window.scrollTo(0,0)};
 setInterval(()=>load().catch(()=>{if(state)render(todayKey())}),300000);
 window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));switchTab(location.hash.slice(1));
-document.addEventListener('click',async e=>{const b=e.target.closest('button[data-value]');if(!b)return;const wrap=b.closest('[data-id]');
-b.disabled=true;try{await cloudRate(wrap.dataset.id,b.dataset.value||null);await load()}catch(err){wrap.querySelector('.status').textContent=err.message}finally{b.disabled=false}});
+document.addEventListener('click',async e=>{const tab=e.target.closest('[data-history]');if(tab){archiveType=tab.dataset.history;if(state)renderHistory();return}const b=e.target.closest('button[data-value]');if(!b)return;const wrap=b.closest('[data-id]');
+b.disabled=true;try{if(state.local_mode&&state.cloud_income&&wrap.dataset.id.startsWith('income:')){await cloudRate(wrap.dataset.id,b.dataset.value)}else{await cloudRate(wrap.dataset.id,b.dataset.value||null);}await load()}catch(err){wrap.querySelector('.status').textContent=err.message}finally{b.disabled=false}});
 load().catch(e=>document.querySelector('#content').textContent='读取失败：'+e.message);
 </script></html>
