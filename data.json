@@ -2,11 +2,43 @@
   "days": [
     {
       "day": "2026-11-30",
-      "review_jobs": [],
-      "job_status": "failed",
+      "review_jobs": [
+        {
+          "title": "少数派会员内容 · 工具方法选题",
+          "entry_url": "https://manual.sspai.com/guides/more-ways-to-contribute/",
+          "fit_reason": "编辑部接受工具方法选题。收录为会员内容后通常每千字 140 元，代码或配图较多时可能另议。",
+          "next_action": "先向编辑确认选题、授权和结算方式，获确认后再写全文。",
+          "condition_note": "会员委托作品的著作权归少数派，提现需要签约及本人实名支付宝。",
+          "source_urls": [
+            "https://manual.sspai.com/guides/compensation/",
+            "https://manual.sspai.com/rules/agreement/"
+          ],
+          "valid_until": null,
+          "expires_at": null,
+          "last_verified_slot": null
+        }
+      ],
+      "job_status": "found",
       "jobs": [],
       "job": null,
-      "leads": [],
+      "leads": [
+        {
+          "title": "知乎特邀定制 / 特邀任务合作",
+          "entry_url": "https://zhstatic.zhihu.com/toppa/01li/zhishi202206.pdf?utm_source=openai#page=23",
+          "fit_reason": "关键条件尚未全部核实，暂不推荐。",
+          "blockers": [
+            "请以原始页面的任务、报酬、资格与有效期为准"
+          ]
+        },
+        {
+          "title": "知乎创意定制—内容撰稿",
+          "entry_url": "https://cheese.zhihu.com/help/helpDoc/customer_v1/customer_v1.html?utm_source=openai",
+          "fit_reason": "关键条件尚未全部核实，暂不推荐。",
+          "blockers": [
+            "请以原始页面的任务、报酬、资格与有效期为准"
+          ]
+        }
+      ],
       "media": {
         "id": "3ce1efdd1239aa75cfce",
         "title": "能分析数据不等于真的理解宏观经济，但AI快做到了",
