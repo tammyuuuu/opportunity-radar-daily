@@ -57,10 +57,11 @@ const issue=issueKey(),edition=currentMedia();
 const d=state.days.find(x=>x.day===issue);
 const seen=new Set(),jobs=[];
 for(const row of state.days){
- const j=row.job;
- if(!j||seen.has(j.entry_url))continue;
+ for(const j of row.jobs||(row.job?[row.job]:[])){
+ if(seen.has(j.entry_url))continue;
  seen.add(j.entry_url);
  if(j.valid_until ? j.valid_until>=day : (j.last_verified_slot||row.day)===issue)jobs.push(j);
+ }
 }
 const status=d?.job_status||(d?.job_error?'failed':d?.job?'found':'pending');
 const labels={pending:'本期尚未搜索兼职。',failed:'本期兼职搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成兼职搜索。'};
