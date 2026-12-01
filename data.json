@@ -2,11 +2,12 @@
   "days": [
     {
       "day": "2026-11-30",
+      "job_status": "empty",
       "job": null,
       "leads": [
         {
-          "title": "TELUS Digital｜Remote Content Reviewer - United States",
-          "entry_url": "https://weworkremotely.com/remote-jobs/telus-digital-content-reviewer-united-states-1?utm_source=openai",
+          "title": "少数派会员内容 · 工具方法选题",
+          "entry_url": "https://manual.sspai.com/guides/more-ways-to-contribute/",
           "fit_reason": "关键条件尚未全部核实，暂不推荐。",
           "blockers": [
             "请以原始页面的任务、报酬、资格与有效期为准"
@@ -36,6 +37,7 @@
     },
     {
       "day": "2026-11-29",
+      "job_status": "failed",
       "job": null,
       "leads": [
         {
