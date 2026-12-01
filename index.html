@@ -10,17 +10,17 @@
 <style>
 :root{font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#395367;background:#FAF7F3;font-size:16px;--blue:#E2EEF7;--pink:#F5DBE5;--line:#E9E1E4;--muted:#718494}
 html{touch-action:pan-x pan-y}input,select,textarea{font-size:16px!important}
-*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8FAFC5;outline-offset:3px}
-main{max-width:760px;margin:auto;padding: max(16px,env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))} [hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}button,input,select{font:inherit}button,a,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8FAFC5;outline-offset:3px}
+main{width:100%;max-width:760px;min-height:0;margin:0 auto;overflow-y:auto;scroll-padding-block:16px;padding:max(16px,env(safe-area-inset-top)) max(var(--gutter,16px),env(safe-area-inset-right)) 16px max(var(--gutter,16px),env(safe-area-inset-left))} [hidden]{display:none!important}
 .panel{min-width:0}.page-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 18px}.page-intro h1{font-size:23px;margin:0;letter-spacing:1px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:7px}.day-note{font-size:13px;color:var(--muted)}
 .card{background:#FFFEFB;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0;box-shadow:0 5px 22px #63798709;margin-bottom:16px}.label{display:inline-block;padding:5px 10px;border-radius:8px;background:var(--blue);color:#59788F;font-size:12px;letter-spacing:1px}h2{font-size:19px;margin:0 0 14px}h3{font-size:22px;line-height:1.65;margin:16px 0 12px;overflow-wrap:anywhere;font-weight:600}p{font-size:15px;line-height:1.9;margin:12px 0;overflow-wrap:anywhere}a{color:#52778E;text-underline-offset:4px;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px;line-height:1.8}.meta{display:flex;gap:5px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:18px}.open-program{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:14px;background:var(--blue);color:#466980;text-decoration:none;font-weight:600;margin:22px 0 8px}
 .feedback{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:7px;margin-top:22px}.feedback button{min-width:0;min-height:48px;border:1px solid #E5DDE1;background:#FCF8F6;color:#647886;border-radius:13px;padding:8px 3px;font-size:14px;white-space:nowrap}.feedback button.active{background:var(--pink);border:2px solid #C38FA5;color:#69485A;font-weight:600}.feedback button:disabled{opacity:.55}.rating-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}.status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.clear-rating{min-height:44px;background:none;border:0;font-size:12px;color:#87949F;text-decoration:underline;text-underline-offset:3px;flex-shrink:0;padding:8px 0}
 details{border-top:1px solid var(--line);padding:16px 0 4px}summary{cursor:pointer;line-height:1.8;font-size:14px;min-height:36px;overflow-wrap:anywhere}select{max-width:160px;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FFFEFB;color:#597286;padding:8px;font-size:14px}.empty-job{background:#F7F0DF;padding:16px;border-radius:14px;color:#7D745E}.error{color:#A05C6D}.brand{text-align:center;padding:30px 16px}.brand img{width:76px;height:76px;border-radius:23px;box-shadow:0 6px 20px #7C9AA322}.brand h1{font-size:25px;letter-spacing:4px;margin:14px 0 6px}.brand p{color:var(--muted);font-size:14px;margin:0}
 #cloud-auth details{border:0;padding:8px 0}#cloud-login label{display:block;font-size:13px;color:var(--muted)}#cloud-login input{display:block;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#FFFEFB;color:#395367}#cloud-login button,.sync-button{min-height:44px;padding:10px 18px;border:1px solid #CEDFEA;border-radius:12px;background:var(--blue);color:#466980}#cloud-status{font-size:13px;margin:0;line-height:1.8}.sync-button{margin-top:14px}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:1px solid #EADFE5;border-bottom:0;border-radius:23px 23px 0 0;background:#FFFEFCF5;backdrop-filter:blur(16px);box-shadow:0 -5px 24px #8E9AA008}.bottom-nav button{min-width:0;min-height:59px;border:0;border-radius:16px;background:transparent;color:#9A939B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}.bottom-nav button[aria-current="page"]{background:var(--pink);color:#855F74}.bottom-nav svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:800px){main{padding-top:30px}.card{padding:28px}.bottom-nav{bottom:16px;border-bottom:1px solid #EADFE5;border-radius:23px;padding-bottom:9px}h3{font-size:24px}}
-@media(max-width:375px){main{padding-left:12px;padding-right:12px}.card{padding:18px}.feedback{gap:5px}.feedback button{font-size:13px}h3{font-size:20px}}
-.history-row{background:#FFFEFB;border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 15px #63798706}.history-row summary{list-style:none;padding-right:18px;position:relative}.history-row summary::-webkit-details-marker{display:none}.history-row summary:after{content:"＋";position:absolute;right:0;top:0;color:#9BA7B1}.history-row[open] summary:after{content:"−"}.history-title{display:block;font-size:15px;font-weight:600;line-height:1.65}.history-meta{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}.rating-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;background:#F7EFE2;color:#867A65}.history-detail{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}#cloud-account{font-size:14px;overflow-wrap:anywhere}#cloud-logout{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FCF5F7;color:#855F74;padding:10px 18px;margin-top:14px}.archive-tabs{display:flex;gap:5px;padding:4px;background:#eeeae2;border-radius:14px;margin-bottom:16px}.archive-tabs button{flex:1;min-height:42px;border:0;background:transparent;border-radius:11px;color:var(--muted)}.archive-tabs button[aria-pressed=true]{background:#fff;color:#495f71;font-weight:600}.income-state .feedback{flex-wrap:wrap}.income-state .feedback button{min-height:36px}</style></head>
+.bottom-nav{justify-self:center;width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:1px solid #EADFE5;border-bottom:0;border-radius:23px 23px 0 0;background:#FFFEFCF5;backdrop-filter:blur(16px);box-shadow:0 -5px 24px #8E9AA008}.bottom-nav button{min-width:0;min-height:59px;border:0;border-radius:16px;background:transparent;color:#9A939B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}.bottom-nav button[aria-current="page"]{background:var(--pink);color:#855F74}.bottom-nav svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:800px){main{padding-top:30px}.card{padding:28px}.bottom-nav{margin-bottom:16px;border-bottom:1px solid #EADFE5;border-radius:23px}h3{font-size:24px}}
+@media(max-width:375px){main{--gutter:12px}.card{padding:18px}.feedback{gap:5px}.feedback button{font-size:13px}h3{font-size:20px}}
+.history-row{background:#FFFEFB;border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 15px #63798706}.history-row summary{list-style:none;padding-right:18px;position:relative}.history-row summary::-webkit-details-marker{display:none}.history-row summary:after{content:"＋";position:absolute;right:0;top:0;color:#9BA7B1}.history-row[open] summary:after{content:"−"}.history-title{display:block;font-size:15px;font-weight:600;line-height:1.65}.history-meta{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}.rating-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;background:#F7EFE2;color:#867A65}.history-detail{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}#cloud-account{font-size:14px;overflow-wrap:anywhere}#cloud-logout{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#FCF5F7;color:#855F74;padding:10px 18px;margin-top:14px}.archive-tabs{display:flex;gap:5px;padding:4px;background:#eeeae2;border-radius:14px;margin-bottom:16px}.archive-tabs button{flex:1;min-height:42px;border:0;background:transparent;border-radius:11px;color:var(--muted)}.archive-tabs button[aria-pressed=true]{background:#fff;color:#495f71;font-weight:600}.income-state .feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.income-state .feedback button{min-height:44px}</style></head>
 <main>
 <section class="panel" id="panel-today" aria-label="精选"><div class="page-intro"><div><div class="eyebrow">留一点时间，给新的发现</div><h1>本期精选</h1></div><span class="day-note" id="today-date"></span></div><div id="content"><p class="muted">正在读取精选…</p></div></section>
 <section class="panel" id="panel-opportunities" aria-label="机会" hidden><div class="page-intro"><h1>机会</h1><span class="day-note">小步尝试，认真核验</span></div><div id="opportunities"></div></section>
@@ -44,7 +44,12 @@ const actual=state.media.find(x=>x.id===m.id)||m;
 return '<div class="rating" data-id="'+esc(m.id)+'"><div class="feedback">'+['喜欢','不喜欢但有用','无用'].map(v=>'<button class="'+(actual.rating===v?'active':'')+'" aria-pressed="'+(actual.rating===v)+'" data-value="'+v+'">'+v+'</button>').join('')+'</div><div class="rating-footer"><span class="status" role="status">'+esc(state.feedbackUnavailable?'评价未同步':actual.rating||'待评价')+(actual.original_feedback?' · 原反馈“'+esc(actual.original_feedback)+'”':'')+'</span><button class="clear-rating" data-value="">清除评价</button></div></div>';
 }
 function openProgram(m){return link(m.url,'打开节目').replace('<a ','<a class="open-program" ')}
-function media(m,label='播客 / 视频'){return m?'<div class="label">'+esc(label)+'</div><h3>'+esc(m.title)+'</h3><div class="meta"><span>'+esc(m.author)+'</span><span>'+esc(m.duration_minutes??'待核实')+' 分钟</span><span>发布于 '+esc(dateText(m.published_at))+'</span></div><p>'+esc(m.reason)+'</p><div class="muted">推荐依据 · '+esc(m.basis)+'</div>'+openProgram(m)+rating(m):'<p class="muted">暂无已发布的媒体推荐。</p>'}
+function mediaDetail(m){
+ return '<div class="meta"><span>'+esc(m.author)+'</span><span>'+esc(m.duration_minutes??'待核实')+' 分钟</span><span>发布于 '+esc(dateText(m.published_at))+'</span></div><p>'+esc(m.reason)+'</p><div class="muted">推荐依据 · '+esc(m.basis)+'</div>'+openProgram(m)+rating(m);
+}
+function media(m,label='播客 / 视频'){
+ return m?'<div class="label">'+esc(label)+'</div><h3>'+esc(m.title)+'</h3>'+mediaDetail(m):'<p class="muted">暂无已发布的媒体推荐。</p>';
+}
 function issueKey(now=new Date()){
 const local=new Date(now.getTime()+8*3600000);
 if(local.getUTCHours()<9)local.setUTCDate(local.getUTCDate()-1);
@@ -60,10 +65,11 @@ function incomeControls(j){
  ['待尝试','已尝试','不感兴趣','已失效'].map(v=>'<button type="button" data-value="'+v+'" class="'+(value===v?'active':'')+'" aria-pressed="'+(value===v)+'">'+v+'</button>').join('')+
  '</div><span class="status" role="status">'+esc(value||'登录后同步机会状态')+'</span></div>';
 }
-function incomeCard(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.public_summary||j.fit_reason)+'</p><p>'+esc(j.public_action||j.next_action)+'</p>'+
+function incomeDetail(j){return [j.public_summary||j.fit_reason,j.public_action||j.next_action].filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')+
  ((j.public_conditions||j.condition_note)?'<p><strong>待确认</strong> · '+esc(j.public_conditions||j.condition_note)+'</p>':'')+
  (j.source_urls||[]).map((u,i)=>link(u,'核验来源 '+(i+1))).join(' · ')+
- (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')+incomeControls(j)}
+ (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
+function incomeCard(j){return '<h3>'+link(j.entry_url,j.title)+'</h3>'+incomeDetail(j)+incomeControls(j)}
 function render(day){
 const issue=issueKey(),edition=currentMedia();
 const d=state.days.find(x=>x.day===issue);
@@ -128,21 +134,34 @@ function archivedIncome(){
  for(const {day,j} of state.income_archive||[])add(day,j);
  return [...past.values()].sort((a,b)=>b.day.localeCompare(a.day)||a.j.title.localeCompare(b.j.title));
 }
+function archiveCard(id,title,day,status,detail,open){
+ return '<details class="history-row" data-history-id="'+esc(id)+'"'+(open.has(id)?' open':'')+'><summary>'+
+ '<span class="history-title">'+esc(title)+'</span><span class="history-meta">'+(day?'推荐于 '+esc(dateText(day)):'推荐日期待核实')+
+ '<span class="rating-badge">'+esc(status)+'</span></span></summary><div class="history-detail">'+detail+'</div></details>';
+}
 function renderHistory(){
  for(const b of document.querySelectorAll('[data-history]'))b.setAttribute('aria-pressed',String(b.dataset.history===archiveType));
+ const open=new Set([...document.querySelectorAll('#history details[open]')].map(x=>x.dataset.historyId));
+ let cards,empty;
  if(archiveType==='income'){
-  document.querySelector('#history').innerHTML=archivedIncome().map(({j,day})=>'<article class="card"><div class="label">'+esc(dateText(day))+' · '+esc(j.verification)+'</div>'+incomeCard(j)+'</article>').join('')||'<article class="card"><p class="muted">暂无往期收入机会。</p></article>';
-  return
+  cards=archivedIncome().map(({j,day})=>{
+   const status=state.incomeUnavailable?'状态未同步':state.income_states?.[j.id]||'待尝试';
+   const detail='<p>'+esc(j.verification)+'</p>'+incomeDetail(j)+link(j.entry_url,'打开原始页面')+incomeControls(j);
+   return archiveCard(j.id||j.entry_url,j.title,day,status,detail,open);
+  });
+  empty='暂无往期收入机会。';
+ }else{
+  cards=historyItems().map(m=>archiveCard(m.id,m.title,m.recommended_at,state.feedbackUnavailable?'评价未同步':m.rating||'待评价',mediaDetail(m),open));
+  empty='暂无往期推荐。';
  }
-const open=new Set([...document.querySelectorAll('#history details[open]')].map(x=>x.dataset.historyId));
-document.querySelector('#history').innerHTML=historyItems().map(m=>'<details class="history-row" data-history-id="'+esc(m.id)+'"'+(open.has(m.id)?' open':'')+'><summary><span class="history-title">'+esc(m.title)+'</span><span class="history-meta">'+esc(m.author||'作者待核实')+' · '+esc(m.recommended_at?dateText(m.recommended_at):'推荐日期待核实')+'<span class="rating-badge">'+esc(state.feedbackUnavailable?'评价未同步':m.rating||'待评价')+'</span></span></summary><div class="history-detail">'+media(m,'往期内容')+'</div></details>').join('')||'<article class="card"><p class="muted">暂无往期推荐。</p></article>';
+ document.querySelector('#history').innerHTML=cards.join('')||'<article class="card"><p class="muted">'+empty+'</p></article>';
 }
 function switchTab(key){
 if(!['today','opportunities','history','me'].includes(key))key='today';
 for(const panel of document.querySelectorAll('.panel'))panel.hidden=panel.id!=='panel-'+key;
 for(const button of document.querySelectorAll('[data-tab]')){if(button.dataset.tab===key)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')}
 }
-for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{location.hash=button.dataset.tab;switchTab(button.dataset.tab);window.scrollTo(0,0)};
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{location.hash=button.dataset.tab;switchTab(button.dataset.tab);document.querySelector('main').scrollTop=0};
 setInterval(()=>load().catch(()=>{if(state)render(todayKey())}),300000);
 window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));switchTab(location.hash.slice(1));
 document.addEventListener('click',async e=>{const tab=e.target.closest('[data-history]');if(tab){archiveType=tab.dataset.history;if(state)renderHistory();return}const b=e.target.closest('button[data-value]');if(!b)return;const wrap=b.closest('[data-id]');
