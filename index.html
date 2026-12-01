@@ -3,7 +3,7 @@
 <title>循光 · 本期精选</title>
 <meta name="theme-color" content="#F7F4EC">
 <meta name="apple-mobile-web-app-title" content="循光">
-<meta name="description" content="循光而行，日有所获。每周一、周三北京时间09:00精选适合你的兼职机会与经济播客、视频。">
+<meta name="description" content="循光而行，日有所获。每周一、周三北京时间09:00精选适合你的收入机会与经济播客、视频。">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/radar-icon-v1-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/radar-icon-v1-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -64,9 +64,12 @@ for(const row of state.days){
  }
 }
 const status=d?.job_status||(d?.job_error?'failed':d?.job?'found':'pending');
-const labels={pending:'本期尚未搜索兼职。',failed:'本期兼职搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成兼职搜索。'};
-let job='<div class="label">兼职机会</div><p class="empty-job">'+esc(labels[status])+'</p>';
-for(const j of jobs)job+='<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.fit_reason)+'</p><p>'+esc(j.next_action)+'</p>'+(j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'');
+const labels={pending:'本期尚未搜索收入机会。',failed:'本期收入机会搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成收入机会搜索。'};
+let job='<div class="label">收入机会</div><p class="empty-job">'+esc(labels[status])+'</p>';
+function card(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.fit_reason)+'</p><p>'+esc(j.next_action)+'</p>'+(j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
+job+='<h2>可直接尝试</h2>'+(jobs.map(card).join('')||'<p class="muted">当前没有已核验且可直接尝试的机会。</p>');
+const review=(d?.review_jobs||[]).filter(j=>!j.valid_until||j.valid_until>=day);
+job+='<h2>值得进一步核实</h2>'+(review.map(j=>card(j)+(j.personal_conditions||[]).filter(c=>c.status==='待确认').map(c=>'<p>'+esc('你能满足这项条件吗？'+c.requirement)+'</p>').join('')).join('')||'<p class="muted">暂无需要跟进的候选。</p>');
 document.querySelector('#opportunities').innerHTML='<article class="card">'+job+'</article>';
 document.querySelector('#content').innerHTML='<article class="card">'+media(edition?.media,'本期播客 / 视频')+'</article>';
 document.querySelector('#today-date').textContent=edition?dateText(edition.day):'';
