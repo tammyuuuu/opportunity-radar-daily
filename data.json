@@ -21,24 +21,7 @@
       "job_status": "found",
       "jobs": [],
       "job": null,
-      "leads": [
-        {
-          "title": "知乎特邀定制 / 特邀任务合作",
-          "entry_url": "https://zhstatic.zhihu.com/toppa/01li/zhishi202206.pdf?utm_source=openai#page=23",
-          "fit_reason": "关键条件尚未全部核实，暂不推荐。",
-          "blockers": [
-            "请以原始页面的任务、报酬、资格与有效期为准"
-          ]
-        },
-        {
-          "title": "知乎创意定制—内容撰稿",
-          "entry_url": "https://cheese.zhihu.com/help/helpDoc/customer_v1/customer_v1.html?utm_source=openai",
-          "fit_reason": "关键条件尚未全部核实，暂不推荐。",
-          "blockers": [
-            "请以原始页面的任务、报酬、资格与有效期为准"
-          ]
-        }
-      ],
+      "leads": [],
       "media": {
         "id": "3ce1efdd1239aa75cfce",
         "title": "能分析数据不等于真的理解宏观经济，但AI快做到了",
@@ -66,16 +49,7 @@
       "job_status": "failed",
       "jobs": [],
       "job": null,
-      "leads": [
-        {
-          "title": "AI Content Creator",
-          "entry_url": "https://www.upwork.com/freelance-jobs/apply/Content-Creator_~022103482299701916762/?utm_source=openai",
-          "fit_reason": "关键条件尚未全部核实，暂不推荐。",
-          "blockers": [
-            "请以原始页面的任务、报酬、资格与有效期为准"
-          ]
-        }
-      ],
+      "leads": [],
       "media": {
         "id": "0f347d1478bb430030c8",
         "title": "E67 聊聊宏观经济：大时代的变化，最终会落进每一个小生活",

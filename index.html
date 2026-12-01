@@ -61,7 +61,7 @@ let job='<div class="label">每周一 09:00 · 北京时间</div><p class="empty
 const published=state.days.find(row=>['found','empty'].includes(row.job_status)||row.job);
 const seen=new Set(),older=[];
 function card(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.public_summary||j.fit_reason)+'</p><p>'+esc(j.public_action||j.next_action)+'</p>'+
- ((j.public_conditions||j.condition_note)?'<p>'+esc(j.public_conditions||j.condition_note)+'</p>':'')+
+ ((j.public_conditions||j.condition_note)?'<p><strong>待确认</strong> · '+esc(j.public_conditions||j.condition_note)+'</p>':'')+
  (j.source_urls||[]).map((u,i)=>link(u,'核验来源 '+(i+1))).join(' · ')+
  (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
 for(const row of state.days){
