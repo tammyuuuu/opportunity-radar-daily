@@ -3,7 +3,7 @@
 <title>循光 · 本期精选</title>
 <meta name="theme-color" content="#F7F4EC">
 <meta name="apple-mobile-web-app-title" content="循光">
-<meta name="description" content="循光而行，日有所获。每周一、周三北京时间09:00精选适合你的收入机会与经济播客、视频。">
+<meta name="description" content="循光而行，日有所获。每周一北京时间09:00精选适合你的收入机会与经济播客、视频。">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/radar-icon-v1-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/radar-icon-v1-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -48,28 +48,35 @@ function media(m,label='播客 / 视频'){return m?'<div class="label">'+esc(lab
 function issueKey(now=new Date()){
 const local=new Date(now.getTime()+8*3600000);
 if(local.getUTCHours()<9)local.setUTCDate(local.getUTCDate()-1);
-while(![1,3].includes(local.getUTCDay()))local.setUTCDate(local.getUTCDate()-1);
+while(local.getUTCDay()!==1)local.setUTCDate(local.getUTCDate()-1);
 return local.toISOString().slice(0,10);
 }
 function currentMedia(){return state.days.find(d=>d.media)}
 function render(day){
 const issue=issueKey(),edition=currentMedia();
 const d=state.days.find(x=>x.day===issue);
-const seen=new Set(),jobs=[];
-for(const row of state.days){
- for(const j of row.jobs||(row.job?[row.job]:[])){
- if(seen.has(j.entry_url))continue;
- seen.add(j.entry_url);
- if(j.valid_until ? j.valid_until>=day : (j.last_verified_slot||row.day)===issue)jobs.push(j);
- }
-}
 const status=d?.job_status||(d?.job_error?'failed':d?.job?'found':'pending');
 const labels={pending:'本期尚未搜索收入机会。',failed:'本期收入机会搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成收入机会搜索。'};
-let job='<div class="label">收入机会</div><p class="empty-job">'+esc(labels[status])+'</p>';
-function card(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.fit_reason)+'</p><p>'+esc(j.next_action)+'</p>'+(j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
-job+='<h2>可直接尝试</h2>'+(jobs.map(card).join('')||'<p class="muted">当前没有已核验且可直接尝试的机会。</p>');
-const review=(d?.review_jobs||[]).filter(j=>!j.valid_until||j.valid_until>=day);
-job+='<h2>值得进一步核实</h2>'+(review.map(j=>card(j)+(j.personal_conditions||[]).filter(c=>c.status==='待确认').map(c=>'<p>'+esc('你能满足这项条件吗？'+c.requirement)+'</p>').join('')).join('')||'<p class="muted">暂无需要跟进的候选。</p>');
+let job='<div class="label">每周一 09:00 · 北京时间</div><p class="empty-job">'+esc(labels[status])+'</p>';
+const published=state.days.find(row=>['found','empty'].includes(row.job_status)||row.job);
+const seen=new Set(),older=[];
+function card(j){return '<h3>'+link(j.entry_url,j.title)+'</h3><p>'+esc(j.public_summary||j.fit_reason)+'</p><p>'+esc(j.public_action||j.next_action)+'</p>'+
+ ((j.public_conditions||j.condition_note)?'<p>'+esc(j.public_conditions||j.condition_note)+'</p>':'')+
+ (j.source_urls||[]).map((u,i)=>link(u,'核验来源 '+(i+1))).join(' · ')+
+ (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
+for(const row of state.days){
+ const current=row===published;
+ for(const [tier,items] of [['可直接尝试',row.jobs||(row.job?[row.job]:[])],['值得进一步核实',row.review_jobs||[]]]){
+  for(const j of items){
+   if(seen.has(j.entry_url))continue;
+   seen.add(j.entry_url);
+   if(j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:!current&&j.last_verified_slot!==published?.day)continue;
+   const html='<p class="label">'+tier+' · '+esc(dateText(row.day))+'</p>'+card(j);
+   if(current)job+=html;else older.push(html);
+  }
+ }
+}
+if(older.length)job+='<h2>仍有效的往期机会</h2>'+older.join('');
 document.querySelector('#opportunities').innerHTML='<article class="card">'+job+'</article>';
 document.querySelector('#content').innerHTML='<article class="card">'+media(edition?.media,'本期播客 / 视频')+'</article>';
 document.querySelector('#today-date').textContent=edition?dateText(edition.day):'';
