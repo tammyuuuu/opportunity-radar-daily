@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preload" href="./data.json" as="fetch" crossorigin="anonymous">
 <title>循光 · 本期精选</title>
 <meta name="theme-color" content="#F7F4EC">
 <meta name="apple-mobile-web-app-title" content="循光">
@@ -27,7 +28,89 @@ details{border-top:1px solid var(--line);padding:16px 0 4px}summary{cursor:point
 <section class="panel" id="panel-history" aria-label="往期" hidden><div class="page-intro"><h1>往期</h1><span class="day-note">每一次发现，都有迹可循</span></div><div class="archive-tabs" role="group" aria-label="往期类型"><button type="button" data-history="media" aria-pressed="true">播客／视频</button><button type="button" data-history="income" aria-pressed="false">收入机会</button></div><div id="history"></div></section>
 <section class="panel" id="panel-me" aria-label="我的" hidden><article class="card brand"><img src="./assets/radar-icon-v1-180.png" alt="循光灯塔" width="76" height="76"><h1>循光</h1><p>循光而行，日有所获。</p></article><article class="card"><h2>登录与评价同步</h2><div id="cloud-auth"><p class="muted">本地模式：评价保存在本机。线上登录与同步请使用已发布的网址。</p></div></article></section>
 </main><nav class="bottom-nav" aria-label="主导航"><button type="button" data-tab="today" aria-controls="panel-today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg><span>精选</span></button><button type="button" data-tab="opportunities" aria-controls="panel-opportunities"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0M12 12v4"/></svg><span>机会</span></button><button type="button" data-tab="history" aria-controls="panel-history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h2m-8 3h3"/></svg><span>往期</span></button><button type="button" data-tab="me" aria-controls="panel-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span>我的</span></button></nav>
-<script src="./cloud_client.js"></script>
+<script>// Authenticated REST calls to the configured Supabase project. No privileged key is used here.
+let cloudConfig, cloudSession;
+const sessionKey='opportunity-radar-session:'+location.pathname;
+async function cloudSetup(){
+ if(cloudConfig)return;
+ cloudConfig=await(await fetch('./feedback-config.json')).json();
+ try{cloudSession=JSON.parse(localStorage.getItem(sessionKey))}catch{cloudSession=null}
+ const box=document.querySelector('#cloud-auth');
+ box.innerHTML='<p id="cloud-account" hidden></p><p id="cloud-status" class="muted" role="status"></p><form id="cloud-login"><p><label>邮箱 <input name="email" type="email" required autocomplete="username"></label></p><p><label>密码 <input name="password" type="password" required autocomplete="current-password"></label></p><button type="submit">登录</button></form><button type="button" id="cloud-logout" hidden>退出登录</button>';
+ cloudIdentity();
+ document.querySelector('#cloud-login').onsubmit=async e=>{
+  e.preventDefault();const form=e.target;
+  try{
+   if(!cloudConfig.enabled)throw Error('线上反馈尚未配置，暂不能登录或保存');
+   const r=await fetch(cloudConfig.url+'/auth/v1/token?grant_type=password',{method:'POST',
+    headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},
+    body:JSON.stringify({email:form.email.value,password:form.password.value})});
+   form.password.value='';if(!r.ok)throw Error('登录失败，请检查账号或服务配置');
+   cloudSession=await r.json();cloudSession.saved_at=Date.now();localStorage.setItem(sessionKey,JSON.stringify(cloudSession));await load();
+  }catch(err){document.querySelector('#cloud-status').textContent=err.message}
+ };
+ document.querySelector('#cloud-logout').onclick=async()=>{
+  try{const headers=await cloudHeaders();const r=await fetch(cloudConfig.url+'/auth/v1/logout?scope=local',{method:'POST',headers});if(!r.ok)throw Error('退出失败，请重试');localStorage.removeItem(sessionKey);cloudSession=null;await load()}catch(error){document.querySelector('#cloud-status').textContent=error.message}
+ };
+
+}
+function cloudIdentity(){
+ document.querySelector('#cloud-login').hidden=!!cloudSession;
+ document.querySelector('#cloud-logout').hidden=!cloudSession;
+ const account=document.querySelector('#cloud-account');account.hidden=!cloudSession;account.textContent=cloudSession?.user?.email||'已登录账号';
+}
+async function cloudHeaders(){
+ if(!cloudConfig.enabled)throw Error('线上反馈服务尚未配置，评价未保存');
+ if(!cloudSession)throw Error('请登录后评价，当前尚未同步');
+ if(Date.now()>(cloudSession.saved_at||0)+(cloudSession.expires_in-60)*1000){
+  const r=await fetch(cloudConfig.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+   headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloudSession.refresh_token})});
+  if(!r.ok){localStorage.removeItem(sessionKey);cloudSession=null;throw Error('登录已过期，请重新登录')}
+  cloudSession=await r.json();cloudSession.saved_at=Date.now();localStorage.setItem(sessionKey,JSON.stringify(cloudSession));
+ }
+ return {apikey:cloudConfig.key,Authorization:'Bearer '+cloudSession.access_token,'Content-Type':'application/json'};
+}
+const incomeWire={'待尝试':null,'已尝试':'喜欢','不感兴趣':'不喜欢但有用','已失效':'无用'};
+function incomeValue(rating){return Object.keys(incomeWire).find(key=>incomeWire[key]===rating)}
+async function cloudRead(state,localMedia=false){
+ await cloudSetup();
+ state.incomeUnavailable=true;
+ state.income_states={};
+ if(!localMedia){state.feedbackUnavailable=true;for(const item of state.media)item.rating=null;}
+ try{
+  const headers=await cloudHeaders();
+  const membership=await fetch(cloudConfig.url+'/rest/v1/feedback_users?select=user_id',{headers});
+  if(!membership.ok)throw Error('登录权限检查失败，请刷新重试');
+  if(!(await membership.json()).some(x=>x.user_id===cloudSession.user.id))throw Error('账号已登录，但尚未获准使用私有反馈，请完成账号绑定');
+  const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?select=media_id,rating',{headers,cache:'no-store'});
+  if(!r.ok)throw Error('评价同步失败，请检查登录权限后重试');
+  for(const row of await r.json()){
+   if(row.media_id.startsWith('income:')){const value=incomeValue(row.rating);if(value)state.income_states[row.media_id]=value}
+   else if(!localMedia){const m=state.media.find(x=>x.id===row.media_id);if(m)m.rating=row.rating}
+  }
+  state.incomeUnavailable=false;
+  if(!localMedia)state.feedbackUnavailable=false;
+  document.querySelector('#cloud-status').textContent='评价已自动同步';
+ }catch(error){document.querySelector('#cloud-status').textContent=error.message}finally{cloudIdentity()}
+}
+async function cloudRate(id,rating){
+ if(id.startsWith('income:')){
+  if(!Object.hasOwn(incomeWire,rating))throw Error('未知机会状态');
+  rating=incomeWire[rating];
+ }
+ await cloudSetup();const headers=await cloudHeaders();
+ const r=await fetch(cloudConfig.url+'/rest/v1/media_feedback?on_conflict=user_id,media_id',{method:'POST',
+  headers:{...headers,Prefer:'resolution=merge-duplicates,return=representation'},
+  body:JSON.stringify({user_id:cloudSession.user.id,media_id:id,rating})});
+ if(!r.ok)throw Error('评价同步失败（HTTP '+r.status+'），本次未确认保存，请重试');
+ const rows=await r.json();
+ if(rows.length!==1||rows[0].rating!==rating)throw Error('服务器未确认该评价，请重试');
+}
+
+let lastAutoSync=0;
+async function cloudAutoSync(){if(typeof state!=='undefined'&&state&&document.visibilityState!=='hidden'&&Date.now()-lastAutoSync>15000){lastAutoSync=Date.now();try{await load()}catch(error){document.querySelector('#cloud-status').textContent='自动同步失败，请检查网络'}}}
+window.addEventListener('focus',cloudAutoSync);document.addEventListener('visibilitychange',cloudAutoSync);
+</script>
 <script>
 // Preserve single-finger scrolling; suppress mobile pinch gestures.
 for(const event of ['gesturestart','gesturechange'])document.addEventListener(event,e=>e.preventDefault(),{passive:false});
@@ -100,10 +183,17 @@ document.querySelector('#today-date').textContent=edition?dateText(edition.day):
 let loadSequence=0;
 async function load(){
 const sequence=++loadSequence;
-const response=await fetch('./data.json',{cache:'no-store'});
+const response=await fetch('./data.json',{cache:state?'no-cache':'default'});
 if(!response.ok)throw Error('数据接口返回 HTTP '+response.status);
 const next=await response.json();
+if(sequence!==loadSequence)return;
 if(!next.local_mode||next.cloud_income){
+ if(!state){
+  next.incomeUnavailable=true;
+  next.feedbackUnavailable=!next.local_mode;
+  state=next;
+  render(todayKey());renderHistory();
+ }
  try{await cloudRead(next,!!next.local_mode)}
  catch(error){next.incomeUnavailable=true;if(!next.local_mode)next.feedbackUnavailable=true;document.querySelector('#cloud-auth').textContent='反馈同步暂不可用，请稍后刷新。'}
 }
