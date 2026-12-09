@@ -131,7 +131,7 @@ function mediaDetail(m){
  return '<div class="meta"><span>'+esc(m.author)+'</span><span>'+esc(m.duration_minutes??'待核实')+' 分钟</span><span>发布于 '+esc(dateText(m.published_at))+'</span></div><p>'+esc(m.reason)+'</p><div class="muted">推荐依据 · '+esc(m.basis)+'</div>'+openProgram(m)+rating(m);
 }
 function media(m,label='播客 / 视频'){
- return m?'<div class="label">'+esc(label)+'</div><h3>'+esc(m.title)+'</h3>'+mediaDetail(m):'<p class="muted">暂无已发布的媒体推荐。</p>';
+ return m?'<div class="label">'+esc(label)+'</div><h3>'+esc(m.title)+'</h3>'+mediaDetail(m):'<p class="muted">本期媒体推荐暂缺，请稍后查看。</p>';
 }
 function issueKey(now=new Date()){
 const local=new Date(now.getTime()+8*3600000);
@@ -139,8 +139,10 @@ if(local.getUTCHours()<9)local.setUTCDate(local.getUTCDate()-1);
 while(local.getUTCDay()!==1)local.setUTCDate(local.getUTCDate()-1);
 return local.toISOString().slice(0,10);
 }
-function currentMedia(){return state.days.find(d=>d.media)}
-function currentIncome(){return state.days.find(row=>['found','empty'].includes(row.job_status)||row.job)}
+function latestIssue(){
+ return state.days.reduce((latest,row)=>row.day>latest?row.day:latest,issueKey());
+}
+function currentEdition(){return state.days.find(row=>row.day===latestIssue())}
 function incomeControls(j){
  if(!j.id)return '';
  const value=state.incomeUnavailable?null:(state.income_states?.[j.id]||'待尝试');
@@ -154,22 +156,20 @@ function incomeDetail(j){return [j.public_summary||j.fit_reason,j.public_action|
  (j.valid_until?'<p>截止日期 · '+esc(dateText(j.valid_until))+'</p>':'')}
 function incomeCard(j){return '<h3>'+link(j.entry_url,j.title)+'</h3>'+incomeDetail(j)+incomeControls(j)}
 function render(day){
-const issue=issueKey(),edition=currentMedia();
-const d=state.days.find(x=>x.day===issue);
+const issue=latestIssue(),d=currentEdition();
 const status=d?.job_status||(d?.job_error?'failed':d?.job?'found':'pending');
 const labels={pending:'本期尚未搜索收入机会。',failed:'本期收入机会搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成收入机会搜索。'};
-let job='<div class="label">每周一 09:00 · 北京时间</div><p class="empty-job">'+esc(labels[status])+'</p>';
-const published=currentIncome();
+let job='<div class="label">'+esc(dateText(issue))+' · 每周一 09:00 · 北京时间</div><p class="empty-job">'+esc(labels[status])+'</p>';
 const seen=new Set(),older=[];
 for(const row of state.days){
- const current=row===published;
+ const current=row===d;
  for(const [tier,items] of [['可直接尝试',row.jobs||(row.job?[row.job]:[])],['值得进一步核实',row.review_jobs||[]]]){
   for(const j of items){
    const key=j.id||j.entry_url;
    if(seen.has(key))continue;
    seen.add(key);
    if(!current && state.income_states?.[j.id]==='已失效')continue;
-   if(!current && (j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:!current&&j.last_verified_slot!==published?.day))continue;
+   if(!current && (j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:j.last_verified_slot!==issue))continue;
    const html='<p class="label">'+tier+' · '+esc(dateText(row.day))+'</p>'+incomeCard(j);
    if(current)job+=html;else older.push(html);
   }
@@ -177,13 +177,13 @@ for(const row of state.days){
 }
 if(older.length)job+='<h2>仍有效的往期机会</h2>'+older.join('');
 document.querySelector('#opportunities').innerHTML='<article class="card">'+job+'</article>';
-document.querySelector('#content').innerHTML='<article class="card">'+media(edition?.media,'本期播客 / 视频')+'</article>';
-document.querySelector('#today-date').textContent=edition?dateText(edition.day):'';
+document.querySelector('#content').innerHTML='<article class="card">'+media(d?.media,'本期播客 / 视频')+'</article>';
+document.querySelector('#today-date').textContent=dateText(issue);
 }
 let loadSequence=0;
 async function load(){
 const sequence=++loadSequence;
-const response=await fetch('./data.json',{cache:state?'no-cache':'default'});
+const response=await fetch('./data.json',{cache:'no-cache'});
 if(!response.ok)throw Error('数据接口返回 HTTP '+response.status);
 const next=await response.json();
 if(sequence!==loadSequence)return;
@@ -204,12 +204,12 @@ function todayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shang
 function historyItems(){
 const dates=new Map();
 for(const day of state.days){if(day.media?.id){const old=dates.get(day.media.id);if(!old||day.day>old)dates.set(day.media.id,day.day)}}
-const current=currentMedia()?.media?.id;
+const current=currentEdition()?.media?.id;
 return state.media.map(m=>({...m,recommended_at:dates.get(m.id)||m.recommended_at||null})).filter(m=>m.id!==current).sort((a,b)=>(b.recommended_at||'').localeCompare(a.recommended_at||''));
 }
 let archiveType='media';
 function archivedIncome(){
- const current=currentIncome();
+ const current=currentEdition();
  const key=j=>j.id||j.entry_url;
  const visible=new Set([...(current?.jobs||(current?.job?[current.job]:[])),...(current?.review_jobs||[])].map(key));
  const past=new Map();
