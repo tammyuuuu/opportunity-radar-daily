@@ -65,7 +65,26 @@
       "jobs": [],
       "job": null,
       "leads": [],
-      "media": null
+      "media": {
+        "id": "5bc85f6aa70f6ec0e5d7",
+        "title": "E131.当大周期失效，新的宏观坐标在哪里？",
+        "url": "https://www.xiaoyuzhoufm.com/episode/69087c2f48dbe0eb5631a176?utm_source=openai",
+        "author": "面基",
+        "topics": [
+          "宏观经济",
+          "资产配置",
+          "货币信用框架",
+          "黄金",
+          "美元周期"
+        ],
+        "style": "访谈",
+        "difficulty": "中高",
+        "duration_minutes": 146.0,
+        "published_at": "2025-11-04T09:30:00.000Z",
+        "basis": "节目简介",
+        "reason": "依据节目简介推测：框架清晰、信息密度高，适合对宏观和资产配置有兴趣的人反复听；但偏长且专业。",
+        "recommended_at": null
+      }
     },
     {
       "day": "2026-11-30",
@@ -141,6 +160,26 @@
     }
   ],
   "media": [
+    {
+      "id": "5bc85f6aa70f6ec0e5d7",
+      "title": "E131.当大周期失效，新的宏观坐标在哪里？",
+      "url": "https://www.xiaoyuzhoufm.com/episode/69087c2f48dbe0eb5631a176?utm_source=openai",
+      "author": "面基",
+      "topics": [
+        "宏观经济",
+        "资产配置",
+        "货币信用框架",
+        "黄金",
+        "美元周期"
+      ],
+      "style": "访谈",
+      "difficulty": "中高",
+      "duration_minutes": 146.0,
+      "published_at": "2025-11-04T09:30:00.000Z",
+      "basis": "节目简介",
+      "reason": "依据节目简介推测：框架清晰、信息密度高，适合对宏观和资产配置有兴趣的人反复听；但偏长且专业。",
+      "recommended_at": "2026-12-07"
+    },
     {
       "id": "3ce1efdd1239aa75cfce",
       "title": "能分析数据不等于真的理解宏观经济，但AI快做到了",

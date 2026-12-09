@@ -143,6 +143,7 @@ function latestIssue(){
  return state.days.reduce((latest,row)=>row.day>latest?row.day:latest,issueKey());
 }
 function currentEdition(){return state.days.find(row=>row.day===latestIssue())}
+function currentIncome(){return state.days.find(row=>['found','empty'].includes(row.job_status)||row.job)}
 function incomeControls(j){
  if(!j.id)return '';
  const value=state.incomeUnavailable?null:(state.income_states?.[j.id]||'待尝试');
@@ -160,16 +161,17 @@ const issue=latestIssue(),d=currentEdition();
 const status=d?.job_status||(d?.job_error?'failed':d?.job?'found':'pending');
 const labels={pending:'本期尚未搜索收入机会。',failed:'本期收入机会搜索或核验失败。',empty:'本期已搜索，暂无合适机会。',found:'本期已完成收入机会搜索。'};
 let job='<div class="label">'+esc(dateText(issue))+' · 每周一 09:00 · 北京时间</div><p class="empty-job">'+esc(labels[status])+'</p>';
+const published=currentIncome();
 const seen=new Set(),older=[];
 for(const row of state.days){
- const current=row===d;
+ const current=row===published;
  for(const [tier,items] of [['可直接尝试',row.jobs||(row.job?[row.job]:[])],['值得进一步核实',row.review_jobs||[]]]){
   for(const j of items){
    const key=j.id||j.entry_url;
    if(seen.has(key))continue;
    seen.add(key);
    if(!current && state.income_states?.[j.id]==='已失效')continue;
-   if(!current && (j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:j.last_verified_slot!==issue))continue;
+   if(!current && (j.expires_at?Date.parse(j.expires_at)<=Date.now():j.valid_until?j.valid_until<day:j.last_verified_slot!==published?.day))continue;
    const html='<p class="label">'+tier+' · '+esc(dateText(row.day))+'</p>'+incomeCard(j);
    if(current)job+=html;else older.push(html);
   }
@@ -209,7 +211,7 @@ return state.media.map(m=>({...m,recommended_at:dates.get(m.id)||m.recommended_a
 }
 let archiveType='media';
 function archivedIncome(){
- const current=currentEdition();
+ const current=currentIncome();
  const key=j=>j.id||j.entry_url;
  const visible=new Set([...(current?.jobs||(current?.job?[current.job]:[])),...(current?.review_jobs||[])].map(key));
  const past=new Map();
