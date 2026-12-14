@@ -43,6 +43,15 @@
   ],
   "days": [
     {
+      "day": "2026-12-14",
+      "review_jobs": [],
+      "job_status": "failed",
+      "jobs": [],
+      "job": null,
+      "leads": [],
+      "media": null
+    },
+    {
       "day": "2026-12-07",
       "review_jobs": [
         {
